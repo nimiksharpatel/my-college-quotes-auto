@@ -1,0 +1,36 @@
+name: One-time token exchange (1 hour -> 60 days)
+
+# Run this ONCE manually if the token from Meta's User Token Generator is
+# short-lived. Needs secrets: THREADS_SHORT_TOKEN, THREADS_APP_SECRET,
+# TOKEN_ENCRYPTION_KEY. Delete THREADS_SHORT_TOKEN after it succeeds.
+# If your generated token is already long-lived, skip this workflow and
+# put it directly in the THREADS_ACCESS_TOKEN secret instead.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  exchange:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Exchange and store encrypted long-lived token
+        env:
+          THREADS_SHORT_TOKEN: ${{ secrets.THREADS_SHORT_TOKEN }}
+          THREADS_APP_SECRET: ${{ secrets.THREADS_APP_SECRET }}
+          TOKEN_ENCRYPTION_KEY: ${{ secrets.TOKEN_ENCRYPTION_KEY }}
+        run: python scripts/post_quote.py exchange-token
+      - name: Commit encrypted token
+        run: |
+          git config user.name "threads-quotes-bot"
+          git config user.email "actions@github.com"
+          git add state/token.enc
+          git diff --cached --quiet || git commit -m "Store encrypted Threads token"
+          git push
