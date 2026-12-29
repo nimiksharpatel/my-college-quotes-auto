@@ -245,6 +245,15 @@ def _fernet():
     return Fernet(key)
 
 
+SKIP_FILE = ROOT / "state" / ".skip-finalize"
+
+
+def token_available():
+    if TOKEN_ENC_FILE.exists() and os.environ.get("TOKEN_ENCRYPTION_KEY"):
+        return True
+    return bool(os.environ.get("THREADS_ACCESS_TOKEN"))
+
+
 def load_token():
     if TOKEN_ENC_FILE.exists() and os.environ.get("TOKEN_ENCRYPTION_KEY"):
         return _fernet().decrypt(TOKEN_ENC_FILE.read_bytes()).decode("utf-8")
@@ -273,6 +282,9 @@ def exchange_token():
 
 
 def refresh_token():
+    if not token_available():
+        print("SKIP: Threads token secret abhi set nahi hai, refresh skip.")
+        return
     token = load_token()
     url = ("https://graph.threads.com/refresh_access_token?"
            + urllib.parse.urlencode(
@@ -415,6 +427,17 @@ def cmd_publish(args):
     if args.dry_run:
         print("DRY RUN, would publish:", json.dumps(pending, ensure_ascii=False))
         return
+    if not token_available():
+        # Schedule is live but the token secret is not set yet. Skip
+        # cleanly instead of failing every run; finalize will not
+        # advance the quote log, so the same quote posts once the
+        # token is in place.
+        SKIP_FILE.parent.mkdir(parents=True, exist_ok=True)
+        SKIP_FILE.write_text("no token\n", encoding="utf-8")
+        print("SKIP: THREADS_ACCESS_TOKEN secret abhi set nahi hai. "
+              "Step 7-8 pure karke token GitHub Secrets me daalo, "
+              "phir post khud shuru ho jayega.")
+        return
     token = load_token()
     user_id = os.environ.get("THREADS_USER_ID")
     if not user_id:
@@ -453,6 +476,11 @@ def cmd_publish(args):
 def cmd_finalize(args):
     if args.dry_run:
         print("DRY RUN, state not changed")
+        return
+    if SKIP_FILE.exists():
+        SKIP_FILE.unlink(missing_ok=True)
+        PENDING_FILE.unlink(missing_ok=True)
+        print("SKIP: token nahi tha, quote log aage nahi badhaya.")
         return
     pending = json.loads(PENDING_FILE.read_text(encoding="utf-8"))
     state = load_state()
