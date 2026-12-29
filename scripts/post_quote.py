@@ -34,6 +34,10 @@ GENERATED_DIR = ROOT / "generated"
 API = "https://graph.threads.com/v1.0"
 GRAPH = "https://graph.facebook.com/v26.0"
 META_FILE = ROOT / "state" / "meta.json"
+# Public Page id (not a secret). /me/accounts can return empty for Pages
+# managed through a business portfolio, so setup falls back to fetching
+# this Page directly. META_PAGE_ID env overrides it.
+DEFAULT_PAGE_ID = "1599543149905486"
 
 # ---------------------------------------------------------------- quotes
 # Original lines built from opening/closing banks: 24 x 24 per style =
@@ -463,6 +467,17 @@ def setup_meta():
         "access_token": long_token,
     }).get("data", [])
     if not pages:
+        # Fallback: fetch the known Page directly. The user token carries
+        # the granular Page grant even when /me/accounts lists nothing.
+        page_id = os.environ.get("META_PAGE_ID") or DEFAULT_PAGE_ID
+        page = graph_get(f"/{page_id}", {
+            "fields": "id,name,access_token,"
+                      "instagram_business_account{id,username}",
+            "access_token": long_token,
+        })
+        if page.get("id"):
+            pages = [page]
+    if not pages:
         raise RuntimeError("Koi Facebook Page nahi mila. Page banao aur "
                            "Instagram professional account se link karo.")
     wanted = os.environ.get("META_PAGE_NAME", "").strip().lower()
@@ -474,8 +489,11 @@ def setup_meta():
     meta = {
         "page_id": page["id"], "page_name": page["name"],
         "ig_user_id": ig.get("id"), "ig_username": ig.get("username"),
+        # Page token when Graph returns one, else the long-lived user
+        # token, which can still post to the Page with pages_manage_posts.
         "page_token_enc": _fernet().encrypt(
-            page["access_token"].encode("utf-8")).decode("utf-8"),
+            (page.get("access_token") or long_token).encode("utf-8")
+        ).decode("utf-8"),
         "user_token_enc": _fernet().encrypt(
             long_token.encode("utf-8")).decode("utf-8"),
     }
