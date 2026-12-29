@@ -1,0 +1,37 @@
+name: One-time Facebook + Instagram setup
+
+# Run ONCE manually after adding secrets META_USER_SHORT_TOKEN,
+# META_APP_ID, META_APP_SECRET (and TOKEN_ENCRYPTION_KEY, already set).
+# It stores the Page token encrypted in state/meta.json.
+# Delete META_USER_SHORT_TOKEN after it succeeds.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements.txt
+      - name: Exchange token and store Page + Instagram ids
+        env:
+          META_USER_SHORT_TOKEN: ${{ secrets.META_USER_SHORT_TOKEN }}
+          META_APP_ID: ${{ secrets.META_APP_ID }}
+          META_APP_SECRET: ${{ secrets.META_APP_SECRET }}
+          META_PAGE_NAME: ${{ secrets.META_PAGE_NAME }}
+          TOKEN_ENCRYPTION_KEY: ${{ secrets.TOKEN_ENCRYPTION_KEY }}
+        run: python scripts/post_quote.py setup-meta
+      - name: Commit encrypted Meta setup
+        run: |
+          git config user.name "threads-quotes-bot"
+          git config user.email "actions@github.com"
+          git add state/meta.json
+          git diff --cached --quiet || git commit -m "Store encrypted Facebook/Instagram setup"
+          git push

@@ -44,7 +44,6 @@ jobs:
       # Threads API needs a public image_url, so the card is committed
       # first and served from raw.githubusercontent.com (public repo).
       - name: Commit photo card
-        if: steps.prepare.outputs.format == 'photo'
         run: |
           git config user.name "threads-quotes-bot"
           git config user.email "actions@github.com"
@@ -58,6 +57,9 @@ jobs:
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
           TOKEN_ENCRYPTION_KEY: ${{ secrets.TOKEN_ENCRYPTION_KEY }}
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then
             python scripts/post_quote.py publish --dry-run
@@ -72,5 +74,6 @@ jobs:
           git config user.name "threads-quotes-bot"
           git config user.email "actions@github.com"
           git add state/state.json
+          [ -f state/meta.json ] && git add state/meta.json || true
           git diff --cached --quiet || git commit -m "Log posted quote"
           git push
