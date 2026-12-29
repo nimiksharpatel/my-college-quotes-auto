@@ -32,6 +32,8 @@ PENDING_FILE = ROOT / "state" / "pending.json"
 TOKEN_ENC_FILE = ROOT / "state" / "token.enc"
 GENERATED_DIR = ROOT / "generated"
 API = "https://graph.threads.com/v1.0"
+GRAPH = "https://graph.facebook.com/v26.0"
+META_FILE = ROOT / "state" / "meta.json"
 
 # ---------------------------------------------------------------- quotes
 # Original lines built from opening/closing banks: 24 x 24 per style =
@@ -399,6 +401,134 @@ def api_get(path, params):
         return json.loads(resp.read().decode("utf-8"))
 
 
+# ------------------------------------------------------- facebook/instagram
+def graph_post(path, params):
+    data = urllib.parse.urlencode(params).encode("utf-8")
+    req = urllib.request.Request(f"{GRAPH}{path}", data=data, method="POST")
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")
+        raise RuntimeError(f"Graph API {path} failed {e.code}: {body}") from e
+
+
+def graph_get(path, params):
+    url = f"{GRAPH}{path}?" + urllib.parse.urlencode(params)
+    try:
+        with urllib.request.urlopen(url, timeout=60) as resp:
+            return json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")
+        raise RuntimeError(f"Graph API {path} failed {e.code}: {body}") from e
+
+
+def load_meta():
+    """Facebook Page + Instagram credentials, or None if not set up yet."""
+    if META_FILE.exists() and os.environ.get("TOKEN_ENCRYPTION_KEY"):
+        meta = json.loads(META_FILE.read_text(encoding="utf-8"))
+        meta["page_token"] = _fernet().decrypt(
+            meta.pop("page_token_enc").encode("utf-8")).decode("utf-8")
+        if meta.get("user_token_enc"):
+            meta["user_token"] = _fernet().decrypt(
+                meta.pop("user_token_enc").encode("utf-8")).decode("utf-8")
+        return meta
+    if os.environ.get("META_PAGE_TOKEN") and os.environ.get("META_PAGE_ID"):
+        return {"page_id": os.environ["META_PAGE_ID"],
+                "page_token": os.environ["META_PAGE_TOKEN"],
+                "ig_user_id": os.environ.get("META_IG_USER_ID"),
+                "user_token": os.environ.get("META_USER_TOKEN")}
+    return None
+
+
+def setup_meta():
+    """One-time: short user token -> long-lived -> Page token + IG id.
+
+    Secrets needed: META_USER_SHORT_TOKEN (from Graph API Explorer, with
+    pages_show_list, pages_read_engagement, pages_manage_posts,
+    instagram_basic, instagram_content_publish), META_APP_ID,
+    META_APP_SECRET (main app secret, not the Threads one),
+    TOKEN_ENCRYPTION_KEY. Optional META_PAGE_NAME picks the Page when
+    the user manages several. Delete META_USER_SHORT_TOKEN afterwards.
+    Page tokens from a long-lived user token do not expire.
+    """
+    long_token = graph_get("/oauth/access_token", {
+        "grant_type": "fb_exchange_token",
+        "client_id": os.environ["META_APP_ID"],
+        "client_secret": os.environ["META_APP_SECRET"],
+        "fb_exchange_token": os.environ["META_USER_SHORT_TOKEN"],
+    })["access_token"]
+    pages = graph_get("/me/accounts", {
+        "fields": "id,name,access_token,instagram_business_account{id,username}",
+        "access_token": long_token,
+    }).get("data", [])
+    if not pages:
+        raise RuntimeError("Koi Facebook Page nahi mila. Page banao aur "
+                           "Instagram professional account se link karo.")
+    wanted = os.environ.get("META_PAGE_NAME", "").strip().lower()
+    page = next((pg for pg in pages if pg["name"].lower() == wanted), None)
+    if page is None:
+        page = next((pg for pg in pages
+                     if pg.get("instagram_business_account")), pages[0])
+    ig = page.get("instagram_business_account") or {}
+    meta = {
+        "page_id": page["id"], "page_name": page["name"],
+        "ig_user_id": ig.get("id"), "ig_username": ig.get("username"),
+        "page_token_enc": _fernet().encrypt(
+            page["access_token"].encode("utf-8")).decode("utf-8"),
+        "user_token_enc": _fernet().encrypt(
+            long_token.encode("utf-8")).decode("utf-8"),
+    }
+    save_json(META_FILE, meta)
+    print(f"Meta setup done: Page '{page['name']}', "
+          f"Instagram @{ig.get('username')}")
+
+
+def cross_post(pending):
+    """Same quote to Facebook Page + Instagram. Never fails the run:
+    Threads already posted, so a failure here is logged, not retried
+    (retrying would duplicate the Threads post)."""
+    meta = load_meta()
+    if not meta:
+        print("Facebook/Instagram setup nahi hai, sirf Threads post hua.")
+        return
+    repo = os.environ["GITHUB_REPOSITORY"]
+    branch = os.environ.get("GITHUB_REF_NAME", "main")
+    image_url = (f"https://raw.githubusercontent.com/{repo}/{branch}/"
+                 f"{pending['image_path']}")
+    try:
+        fb = graph_post(f"/{meta['page_id']}/photos", {
+            "url": image_url, "caption": pending["caption"],
+            "access_token": meta["page_token"]})
+        pending["fb_post_id"] = fb.get("post_id") or fb.get("id")
+        print(f"Facebook post ho gaya: {pending['fb_post_id']}")
+    except Exception as e:  # noqa: BLE001 - logged, run continues
+        pending["fb_error"] = str(e)[:300]
+        print(f"Facebook post fail: {e}")
+    if meta.get("ig_user_id"):
+        token = meta.get("user_token") or meta["page_token"]
+        try:
+            container = graph_post(f"/{meta['ig_user_id']}/media", {
+                "image_url": image_url, "caption": pending["caption"],
+                "access_token": token})
+            cid = container["id"]
+            for _ in range(12):
+                time.sleep(5)
+                status = graph_get(f"/{cid}", {
+                    "fields": "status_code", "access_token": token})
+                if status.get("status_code") == "FINISHED":
+                    break
+                if status.get("status_code") == "ERROR":
+                    raise RuntimeError(f"IG container error: {status}")
+            published = graph_post(f"/{meta['ig_user_id']}/media_publish", {
+                "creation_id": cid, "access_token": token})
+            pending["ig_post_id"] = published["id"]
+            print(f"Instagram post ho gaya: {published['id']}")
+        except Exception as e:  # noqa: BLE001
+            pending["ig_error"] = str(e)[:300]
+            print(f"Instagram post fail: {e}")
+
+
 # --------------------------------------------------------------- commands
 def cmd_prepare(_args):
     state = load_state()
@@ -409,10 +539,11 @@ def cmd_prepare(_args):
     caption = f"{text}\n\n{tags}"
     pending = {"count": count, "style": style, "format": fmt,
                "text": text, "caption": caption, "hash": quote_hash(text)}
-    if fmt == "photo":
-        card = GENERATED_DIR / f"quote-{pending['hash']}.jpg"
-        make_card(text, BANKS[style]["label"], count, card)
-        pending["image_path"] = str(card.relative_to(ROOT))
+    # Card is always made: Threads alternates photo/text, but Instagram
+    # only accepts photo posts and Facebook gets the photo too.
+    card = GENERATED_DIR / f"quote-{pending['hash']}.jpg"
+    make_card(text, BANKS[style]["label"], count, card)
+    pending["image_path"] = str(card.relative_to(ROOT))
     save_json(PENDING_FILE, pending)
     print(json.dumps(pending, ensure_ascii=False))
     gh_out = os.environ.get("GITHUB_OUTPUT")
@@ -469,6 +600,7 @@ def cmd_publish(args):
     published = api_post(f"/{user_id}/threads_publish",
                          {"access_token": token, "creation_id": creation_id})
     pending["post_id"] = published["id"]
+    cross_post(pending)
     save_json(PENDING_FILE, pending)
     print(f"Published post {published['id']}: {pending['text']}")
 
@@ -491,6 +623,8 @@ def cmd_finalize(args):
         "hash": pending["hash"], "style": pending["style"],
         "format": pending["format"], "text": pending["text"],
         "post_id": pending.get("post_id"),
+        "fb_post_id": pending.get("fb_post_id"),
+        "ig_post_id": pending.get("ig_post_id"),
         "posted_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     })
     save_json(STATE_FILE, state)
@@ -506,11 +640,13 @@ def main():
     f = sub.add_parser("finalize"); f.add_argument("--dry-run", action="store_true")
     sub.add_parser("refresh-token")
     sub.add_parser("exchange-token")
+    sub.add_parser("setup-meta")
     args = parser.parse_args()
     {"prepare": cmd_prepare, "publish": cmd_publish,
      "finalize": cmd_finalize,
      "refresh-token": lambda a: refresh_token(),
-     "exchange-token": lambda a: exchange_token()}[args.cmd](args)
+     "exchange-token": lambda a: exchange_token(),
+     "setup-meta": lambda a: setup_meta()}[args.cmd](args)
 
 
 if __name__ == "__main__":
