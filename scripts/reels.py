@@ -113,7 +113,7 @@ def pick_reel(state):
         caption = (f"30 Din Discipline Challenge — Day {item['day']}\n"
                    f"{item['task_roman']}\n{item['question_roman']}\n\n"
                    "#Discipline #Motivation #HindiQuotes #DailyChallenge")
-        return "challenge", item, slides, caption, voice, voice_segments(item, len(slides))
+        return "challenge", item, slides, caption, voice, voice_segments(item, len(slides)), None
     evening_count = reels.get("evening", 0)
     if evening_count % 2 == 0:
         idx = reels.get("kahani", 0)
@@ -124,7 +124,14 @@ def pick_reel(state):
             slides[0] = (k, a, b + "\n\n" + item["punch_roman"])
         caption = (f"Ek Kahani, Ek Seekh\n{item['caption_roman']}\n\n"
                    "#Kahani #Motivation #HindiQuotes #Seekh")
-        return "kahani", item, slides, caption, voice, voice_segments(item, len(slides))
+        scenes = item.get("scene_images") or []
+        bgs = None
+        if scenes:
+            here = Path(__file__).resolve().parent
+            bgs = [here / scenes[min(len(scenes) - 1,
+                                     i * len(scenes) // len(slides))]
+                   for i in range(len(slides))]
+        return "kahani", item, slides, caption, voice, voice_segments(item, len(slides)), bgs
     idx = reels.get("rules", 0)
     item = bank["rules"][idx % len(bank["rules"])]
     slides = [(item["title"].upper(), "3 Rules",
@@ -134,7 +141,7 @@ def pick_reel(state):
     slides.append(("YAAD RAKHO", "", item["question_roman"]))
     caption = (f"{item['title']} — 3 Rules\n{item['question_roman']}\n\n"
                "#Success #Discipline #Motivation #HindiQuotes")
-    return "rules", item, slides, caption, voice, voice_segments(item, len(slides))
+    return "rules", item, slides, caption, voice, voice_segments(item, len(slides)), None
 
 
 # ------------------------------------------------------------------ render
@@ -146,7 +153,7 @@ def _font(candidates, size):
     return ImageFont.load_default()
 
 
-def _center(draw, text, font, y, fill, spacing=18):
+def _center(draw, text, font, y, fill, spacing=18, stroke=0):
     from PIL import ImageFont
     while font.size > 30:
         widest = max((draw.textbbox((0, 0), ln, font=font)[2]
@@ -164,8 +171,36 @@ def _center(draw, text, font, y, fill, spacing=18):
     return y
 
 
-def make_slide(path, index, total, kicker, accent, body, seed):
+def make_slide(path, index, total, kicker, accent, body, seed, bg=None):
     from PIL import Image, ImageDraw
+    if bg and not Path(bg).exists() and Path(str(bg) + ".b64").exists():
+        import base64
+        Path(bg).write_bytes(base64.b64decode(
+            Path(str(bg) + ".b64").read_text()))
+    if bg and Path(bg).exists():
+        img = Image.open(bg).convert("RGB").resize((W, H))
+        shade = Image.new("L", (1, H), 0)
+        for y in range(H):
+            shade.putpixel((0, y), int(215 * max(0.0, (y / H - 0.42) / 0.58)))
+        black = Image.new("RGB", (W, H), (10, 8, 18))
+        img = Image.composite(black, img, shade.resize((W, H)))
+        draw = ImageDraw.Draw(img, "RGBA")
+        _center(draw, kicker, _font(FONT_CANDIDATES_BOLD, 60), 150,
+                (255, 209, 102), stroke=3)
+        if accent:
+            _center(draw, accent, _font(FONT_CANDIDATES_BOLD, 84), 300,
+                    (255, 255, 255), stroke=3)
+        _center(draw, body, _font(FONT_CANDIDATES_BOLD, 68), 1240,
+                (255, 255, 255), spacing=22, stroke=3)
+        _center(draw, "Motivational Quotes  •  Har din, ek nayi soch",
+                _font(FONT_CANDIDATES_REG, 40), H - 240,
+                (255, 255, 255, 230), stroke=2)
+        for j in range(total):
+            cx = W / 2 + (j - (total - 1) / 2) * 44
+            fill = (255, 209, 102, 255) if j == index else (255, 255, 255, 110)
+            draw.ellipse([cx - 11, H - 160, cx + 11, H - 138], fill=fill)
+        img.save(path)
+        return
     top, bottom = COLORS[index % len(COLORS)]
     grad = Image.new("RGB", (1, H))
     for y in range(H):
@@ -218,7 +253,7 @@ def media_duration(path):
     return float(json.loads(out)["format"]["duration"])
 
 
-def render_video(slides, segments, voice, out_mp4, seed):
+def render_video(slides, segments, voice, out_mp4, seed, bgs=None):
     """One voice segment per slide: a slide stays exactly as long as
     its own voice line (plus a short pause), so the content on screen
     and the voice always match."""
@@ -236,7 +271,8 @@ def render_video(slides, segments, voice, out_mp4, seed):
         inputs = []
         for i, (kicker, accent, body) in enumerate(slides):
             slide = work / f"slide-{i + 1}.png"
-            make_slide(slide, i, len(slides), kicker, accent, body, seed)
+            make_slide(slide, i, len(slides), kicker, accent, body, seed,
+                       bg=(bgs[i] if bgs else None))
             inputs += ["-loop", "1", "-t", f"{slide_durs[i] + 0.6:.2f}",
                        "-i", str(slide)]
         for seg_mp3 in seg_files:
@@ -281,14 +317,14 @@ def render_video(slides, segments, voice, out_mp4, seed):
 
 def prepare(state):
     """Build the reel video; returns pending dict for post_quote."""
-    kind, item, slides, caption, voice, segments = pick_reel(state)
+    kind, item, slides, caption, voice, segments, bgs = pick_reel(state)
     reels = state.get("reels") or {}
     total = reels.get("total", 0)
     digest = hashlib.sha1(
         f"reel-{total}-{kind}-{item.get('day', item.get('title', ''))}"
         .encode()).hexdigest()[:16]
     video = GENERATED_DIR / f"reel-{digest}.mp4"
-    duration = render_video(slides, segments, voice, video,
+    duration = render_video(slides, segments, voice, video, bgs=bgs,
                             seed=total * 17 + 7)
     title = (f"Day {item['day']}: {item['title']}" if kind == "challenge"
              else item["title"])
