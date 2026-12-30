@@ -57,6 +57,9 @@ def voice_segments(item, slide_count):
     """Per-slide voice lines so content and voice stay in sync."""
     segs = item.get("voice_segments")
     if segs and len(segs) == slide_count:
+        segs = list(segs)
+        if item.get("punch_hindi"):
+            segs[0] = item["punch_hindi"] + " " + segs[0]
         return segs
     import re
     sents = [x for x in re.split(r"(?<=[।.?])\s+",
@@ -97,7 +100,9 @@ def pick_reel(state):
         item = bank["challenges"][day % len(bank["challenges"])]
         din = DIN_ORDINAL[item["day"] - 1].upper()
         slides = [
-            ("30 DIN DISCIPLINE\nCHALLENGE", f"{din} DIN", item["title"]),
+            ("30 DIN DISCIPLINE\nCHALLENGE", f"{din} DIN",
+             item["title"] + ("\n\n" + item["punch_roman"]
+                              if item.get("punch_roman") else "")),
             ("AAJ KA CHALLENGE", "", item["task_roman"]),
             (f"{din} DIN", "", item["question_roman"] +
              (f"\n\n{DIN_OBLIQUE[item['day']]} din ke liye\n"
@@ -114,12 +119,16 @@ def pick_reel(state):
         idx = reels.get("kahani", 0)
         item = bank["kahaniyan"][idx % len(bank["kahaniyan"])]
         slides = [(k, "", b) for k, b in item["slides"]]
+        if item.get("punch_roman"):
+            k, a, b = slides[0]
+            slides[0] = (k, a, b + "\n\n" + item["punch_roman"])
         caption = (f"Ek Kahani, Ek Seekh\n{item['caption_roman']}\n\n"
                    "#Kahani #Motivation #HindiQuotes #Seekh")
         return "kahani", item, slides, caption, voice, voice_segments(item, len(slides))
     idx = reels.get("rules", 0)
     item = bank["rules"][idx % len(bank["rules"])]
-    slides = [(item["title"].upper(), "3 Rules", "Jo koi nahi batata")]
+    slides = [(item["title"].upper(), "3 Rules",
+               item.get("punch_roman") or "Jo koi nahi batata")]
     for i, rule in enumerate(item["items_roman"], 1):
         slides.append((f"RULE {i}", "", rule))
     slides.append(("YAAD RAKHO", "", item["question_roman"]))
