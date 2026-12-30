@@ -53,6 +53,21 @@ def load_bank():
     return json.loads(BANK_FILE.read_text(encoding="utf-8"))
 
 
+def voice_segments(item, slide_count):
+    """Per-slide voice lines so content and voice stay in sync."""
+    segs = item.get("voice_segments")
+    if segs and len(segs) == slide_count:
+        return segs
+    import re
+    sents = [x for x in re.split(r"(?<=[।.?])\s+",
+             item["voice_hindi"].strip()) if x]
+    groups, per = [], len(sents) / slide_count
+    for i in range(slide_count):
+        part = sents[int(i * per):int((i + 1) * per)] or [sents[-1]]
+        groups.append(" ".join(part))
+    return groups
+
+
 def pick_reel(state):
     """Next reel from state counters. Returns (kind, item, slides, caption)."""
     bank = load_bank()
@@ -67,12 +82,15 @@ def pick_reel(state):
             ("30 DIN DISCIPLINE\nCHALLENGE", f"Day {item['day']}", item["title"]),
             ("AAJ KA CHALLENGE", "", item["task_roman"]),
             (f"DAY {item['day']}", "", item["question_roman"] +
-             "\n\nComment me batao.\nKal agla din milega."),
+             (f"\n\nDay {item['day'] + 1} challenge ke liye\n"
+              "taiyaar ho? Comment me YES likho"
+              if item["day"] < 30 else
+              "\n\n30 din pure! Comment me batao,\nsabse bada badlav kya aaya?")),
         ]
         caption = (f"30 Din Discipline Challenge — Day {item['day']}\n"
                    f"{item['task_roman']}\n{item['question_roman']}\n\n"
                    "#Discipline #Motivation #HindiQuotes #DailyChallenge")
-        return "challenge", item, slides, caption, voice
+        return "challenge", item, slides, caption, voice, voice_segments(item, len(slides))
     evening_count = reels.get("evening", 0)
     if evening_count % 2 == 0:
         idx = reels.get("kahani", 0)
@@ -80,7 +98,7 @@ def pick_reel(state):
         slides = [(k, "", b) for k, b in item["slides"]]
         caption = (f"Ek Kahani, Ek Seekh\n{item['caption_roman']}\n\n"
                    "#Kahani #Motivation #HindiQuotes #Seekh")
-        return "kahani", item, slides, caption, voice
+        return "kahani", item, slides, caption, voice, voice_segments(item, len(slides))
     idx = reels.get("rules", 0)
     item = bank["rules"][idx % len(bank["rules"])]
     slides = [(item["title"].upper(), "3 Rules", "Jo koi nahi batata")]
@@ -89,7 +107,7 @@ def pick_reel(state):
     slides.append(("YAAD RAKHO", "", item["question_roman"]))
     caption = (f"{item['title']} — 3 Rules\n{item['question_roman']}\n\n"
                "#Success #Discipline #Motivation #HindiQuotes")
-    return "rules", item, slides, caption, voice
+    return "rules", item, slides, caption, voice, voice_segments(item, len(slides))
 
 
 # ------------------------------------------------------------------ render
@@ -173,32 +191,48 @@ def media_duration(path):
     return float(json.loads(out)["format"]["duration"])
 
 
-def render_video(slides, voice_hindi, voice, out_mp4, seed):
+def render_video(slides, segments, voice, out_mp4, seed):
+    """One voice segment per slide: a slide stays exactly as long as
+    its own voice line (plus a short pause), so the content on screen
+    and the voice always match."""
     GENERATED_DIR.mkdir(parents=True, exist_ok=True)
     work = GENERATED_DIR / f".reel-work-{seed}"
     work.mkdir(exist_ok=True)
     try:
-        voice_mp3 = work / "voice.mp3"
-        synth_voice(voice_hindi, voice, voice_mp3)
-        total = media_duration(voice_mp3) + 1.2
-        per = total / len(slides)
-        inputs, slide_paths = [], []
+        seg_files, slide_durs = [], []
+        for i, seg_text in enumerate(segments):
+            seg_mp3 = work / f"seg-{i + 1}.mp3"
+            synth_voice(seg_text, voice, seg_mp3)
+            seg_files.append(seg_mp3)
+            slide_durs.append(media_duration(seg_mp3) + 0.45)
+        total = sum(slide_durs) + 0.6
+        inputs = []
         for i, (kicker, accent, body) in enumerate(slides):
             slide = work / f"slide-{i + 1}.png"
             make_slide(slide, i, len(slides), kicker, accent, body, seed)
-            slide_paths.append(slide)
-            inputs += ["-loop", "1", "-t", f"{per + 0.6:.2f}", "-i", str(slide)]
-        inputs += ["-i", str(voice_mp3)]
-        fc, prev = [], "[0]"
+            inputs += ["-loop", "1", "-t", f"{slide_durs[i] + 0.6:.2f}",
+                       "-i", str(slide)]
+        for seg_mp3 in seg_files:
+            inputs += ["-i", str(seg_mp3)]
+        fc, prev, boundary = [], "[0]", 0.0
         for i in range(1, len(slides)):
+            boundary += slide_durs[i - 1]
             label = f"[x{i}]" if i < len(slides) - 1 else "[vraw]"
             fc.append(f"{prev}[{i}]xfade=transition=fade:duration=0.5:"
-                      f"offset={per * i - 0.25:.2f}{label}")
+                      f"offset={boundary - 0.25:.2f}{label}")
             prev = label
         if len(slides) == 1:
             fc.append("[0]null[vraw]")
         fc.append("[vraw]format=yuv420p[v]")
-        fc.append(f"[{len(slides)}]adelay=400|400,volume=1.0[voice]")
+        # Each voice segment padded to its slide length, then joined,
+        # so segment i starts exactly when slide i appears.
+        base = len(slides)
+        for i in range(len(seg_files)):
+            fc.append(f"[{base + i}]apad=whole_dur={slide_durs[i]:.2f},"
+                      f"atrim=0:{slide_durs[i]:.2f}[a{i}]")
+        joined = "".join(f"[a{i}]" for i in range(len(seg_files)))
+        fc.append(f"{joined}concat=n={len(seg_files)}:v=0:a=1,"
+                  f"adelay=200|200[voice]")
         fc.append(f"aevalsrc=0.018*sin(2*PI*261.63*t)+0.014*sin(2*PI*392*t)"
                   f":s=44100:d={total:.2f},afade=t=in:st=0:d=1,"
                   f"afade=t=out:st={total - 1.5:.2f}:d=1.5[bed]")
@@ -220,14 +254,14 @@ def render_video(slides, voice_hindi, voice, out_mp4, seed):
 
 def prepare(state):
     """Build the reel video; returns pending dict for post_quote."""
-    kind, item, slides, caption, voice = pick_reel(state)
+    kind, item, slides, caption, voice, segments = pick_reel(state)
     reels = state.get("reels") or {}
     total = reels.get("total", 0)
     digest = hashlib.sha1(
         f"reel-{total}-{kind}-{item.get('day', item.get('title', ''))}"
         .encode()).hexdigest()[:16]
     video = GENERATED_DIR / f"reel-{digest}.mp4"
-    duration = render_video(slides, item["voice_hindi"], voice, video,
+    duration = render_video(slides, segments, voice, video,
                             seed=total * 17 + 7)
     title = (f"Day {item['day']}: {item['title']}" if kind == "challenge"
              else item["title"])
