@@ -1,0 +1,710 @@
+{
+ "challenges": [
+  {
+   "day": 1,
+   "title": "Phone Door, Kaam Shuru",
+   "task_roman": "Sirf 20 minute phone door rakho\naur apna sabse zaroori kaam shuru karo.",
+   "question_roman": "Tumhara sabse zaroori kaam kya hai?",
+   "voice_hindi": "रुको। क्या तुम मोटिवेशन का इंतज़ार कर रहे हो? सच ये है, मोटिवेशन आता-जाता है, लेकिन डिसिप्लिन रोज़ काम करता है। आज का चैलेंज सिर्फ़ बीस मिनट का है। फोन दूर रखो, और अपना सबसे ज़रूरी काम शुरू करो। तुम्हारा सबसे ज़रूरी काम क्या है? कमेंट में बताओ। कल डे दो मिलेगा।"
+  },
+  {
+   "day": 2,
+   "title": "Subah Jaldi Utho",
+   "task_roman": "Kal se 30 minute pehle utho\naur bed turant theek karo.",
+   "question_roman": "Tum aam taur par kitne baje uthte ho?",
+   "voice_hindi": "सुनो। बड़ा बदलाव बड़े वादे से नहीं, छोटे काम से आता है। आज डे दो का चैलेंज है। कल से तीस मिनट पहले उठो और बिस्तर तुरंत ठीक करो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। तुम आमतौर पर कितने बजे उठते हो? कमेंट में बताओ। कल डे तीन मिलेगा।"
+  },
+  {
+   "day": 3,
+   "title": "Bina Phone Subah",
+   "task_roman": "Uthne ke pehle 30 minute\nphone mat dekho, din ka plan banao.",
+   "question_roman": "Subah uthte hi tum sabse pehle kya karte ho?",
+   "voice_hindi": "एक मिनट रुको। आज खुद से किया वादा निभाना है। आज डे तीन का चैलेंज है। उठने के पहले तीस मिनट फोन मत देखो, पानी पियो और दिन का प्लान बनाओ। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। सुबह उठते ही तुम सबसे पहले क्या करते हो? कमेंट में बताओ। कल डे चार मिलेगा।"
+  },
+  {
+   "day": 4,
+   "title": "Das Minute Walk",
+   "task_roman": "Aaj 10 minute tez chal kar aao,\njahan safe ho wahan seedhi lo.",
+   "question_roman": "Tum roz kitna chalte ho?",
+   "voice_hindi": "सोचो मत, बस शुरू करो। सही समय का इंतज़ार खत्म करो। आज डे चार का चैलेंज है। आज दस मिनट तेज़ चलकर आओ और जहाँ सुरक्षित हो वहाँ सीढ़ी लो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। तुम रोज़ कितना चलते हो? कमेंट में बताओ। कल डे पाँच मिलेगा।"
+  },
+  {
+   "day": 5,
+   "title": "Padhai Ke Paanch Page",
+   "task_roman": "Kitab ya notes ke sirf 5 page\ndhyaan se padho.",
+   "question_roman": "Tum aaj kal kya padh rahe ho?",
+   "voice_hindi": "आज बहाना नहीं चलेगा। काम छोटा है, लेकिन असर बड़ा होगा। आज डे पाँच का चैलेंज है। अपनी पसंद की किताब या नोट्स के सिर्फ़ पाँच पेज ध्यान से पढ़ो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। तुम आजकल क्या पढ़ रहे हो? कमेंट में बताओ। कल डे छह मिलेगा।"
+  },
+  {
+   "day": 6,
+   "title": "Kamra Saaf Karo",
+   "task_roman": "Sirf 15 minute apni table aur\nkamre ka ek hissa saaf karo.",
+   "question_roman": "Tumhari table par sabse zyada bheed kis cheez ki hai?",
+   "voice_hindi": "याद रखो। धीरे चलना ठीक है, रुक जाना ठीक नहीं। आज डे छह का चैलेंज है। सिर्फ़ पंद्रह मिनट अपनी मेज़ और कमरे का एक हिस्सा साफ़ करो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। तुम्हारी मेज़ पर सबसे ज़्यादा भीड़ किस चीज़ की है? कमेंट में बताओ। कल डे सात मिलेगा।"
+  },
+  {
+   "day": 7,
+   "title": "Maa-Baap Ko Call",
+   "task_roman": "Maa ya papa ko bina kaam ke\n5 minute call karke haal poochho.",
+   "question_roman": "Tumne aakhri baar ghar par kab baat ki thi?",
+   "voice_hindi": "रुको। मोटिवेशन का इंतज़ार मत करो, शुरुआत छोटी रखो। आज डे सात का चैलेंज है। माँ या पापा को बिना काम के पाँच मिनट कॉल करके हाल पूछो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। तुमने आख़िरी बार घर पर कब बात की थी? कमेंट में बताओ। कल डे आठ मिलेगा।"
+  },
+  {
+   "day": 8,
+   "title": "Paisa Bachao",
+   "task_roman": "Aaj ki faltu kharch wali ek cheez\nchhodo aur utna paisa alag rakho.",
+   "question_roman": "Tumhara sabse faltu kharcha kis par hota hai?",
+   "voice_hindi": "सुनो। बड़ा बदलाव बड़े वादे से नहीं, छोटे काम से आता है। आज डे आठ का चैलेंज है। आज की फ़ालतू खर्च वाली एक चीज़ छोड़ो और उतना पैसा अलग रखो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। तुम्हारा सबसे फ़ालतू खर्च किस पर होता है? कमेंट में बताओ। कल डे नौ मिलेगा।"
+  },
+  {
+   "day": 9,
+   "title": "Diary Likho",
+   "task_roman": "Raat ko diary me aaj ki 3 achhi\nbaatein aur kal ka 1 kaam likho.",
+   "question_roman": "Aaj tumhare din ki sabse achhi baat kya thi?",
+   "voice_hindi": "एक मिनट रुको। आज खुद से किया वादा निभाना है। आज डे नौ का चैलेंज है। रात को डायरी में आज की तीन अच्छी बातें और कल का एक काम लिखो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। आज तुम्हारे दिन की सबसे अच्छी बात क्या थी? कमेंट में बताओ। कल डे दस मिलेगा।"
+  },
+  {
+   "day": 10,
+   "title": "Paani Aur Neend",
+   "task_roman": "Din bhar paryaapt paani piyo aur\nraat ko samay par sone ki taiyaari karo.",
+   "question_roman": "Tum raat ko aam taur par kitne baje sote ho?",
+   "voice_hindi": "सोचो मत, बस शुरू करो। सही समय का इंतज़ार खत्म करो। आज डे दस का चैलेंज है। दिन भर में पर्याप्त पानी पियो और रात को समय पर सोने की तैयारी करो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। तुम रात को आमतौर पर कितने बजे सोते हो? कमेंट में बताओ। कल डे ग्यारह मिलेगा।"
+  },
+  {
+   "day": 11,
+   "title": "Phone Kam Karo",
+   "task_roman": "Social media ke liye aaj sirf\ntay samay rakho, baar-baar app mat kholo.",
+   "question_roman": "Kaun sa app tumhara sabse zyada samay khata hai?",
+   "voice_hindi": "आज बहाना नहीं चलेगा। काम छोटा है, लेकिन असर बड़ा होगा। आज डे ग्यारह का चैलेंज है। सोशल मीडिया के लिए आज सिर्फ़ तय समय रखो और बार-बार ऐप मत खोलो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। कौन सा ऐप तुम्हारा सबसे ज़्यादा समय खाता है? कमेंट में बताओ। कल डे बारह मिलेगा।"
+  },
+  {
+   "day": 12,
+   "title": "Ek Kaam Khatm Karo",
+   "task_roman": "Adhoora pada sabse chhota kaam chuno\naur aaj use pura karke hi ruko.",
+   "question_roman": "Kaun sa adhoora kaam tumhe sabse zyada pareshan karta hai?",
+   "voice_hindi": "याद रखो। धीरे चलना ठीक है, रुक जाना ठीक नहीं। आज डे बारह का चैलेंज है। अधूरा पड़ा सबसे छोटा काम चुनो और आज उसे पूरा करके ही रुको। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। कौन सा अधूरा काम तुम्हें सबसे ज़्यादा परेशान करता है? कमेंट में बताओ। कल डे तेरह मिलेगा।"
+  },
+  {
+   "day": 13,
+   "title": "Shukriya Bolo",
+   "task_roman": "Kisi ek insaan ko dil se shukriya\nbolo jisne tumhari madad ki thi.",
+   "question_roman": "Tum aaj kise shukriya kehna chahoge?",
+   "voice_hindi": "रुको। मोटिवेशन का इंतज़ार मत करो, शुरुआत छोटी रखो। आज डे तेरह का चैलेंज है। किसी एक इंसान को दिल से शुक्रिया बोलो जिसने तुम्हारी मदद की थी। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। तुम आज किसे शुक्रिया कहना चाहोगे? कमेंट में बताओ। कल डे चौदह मिलेगा।"
+  },
+  {
+   "day": 14,
+   "title": "Halki Exercise",
+   "task_roman": "Ghar par 10 minute halki exercise\nya stretching karo, zor zabardasti nahi.",
+   "question_roman": "Tumhe kaun si exercise sabse aasan lagti hai?",
+   "voice_hindi": "सुनो। बड़ा बदलाव बड़े वादे से नहीं, छोटे काम से आता है। आज डे चौदह का चैलेंज है। घर पर दस मिनट हल्की एक्सरसाइज़ या स्ट्रेचिंग करो, ज़ोर ज़बरदस्ती बिल्कुल नहीं। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। तुम्हें कौन सी एक्सरसाइज़ सबसे आसान लगती है? कमेंट में बताओ। कल डे पंद्रह मिलेगा।"
+  },
+  {
+   "day": 15,
+   "title": "Kal Ka Plan",
+   "task_roman": "Sone se pehle kal ke 3 sabse\nzaroori kaam kagaz par likho.",
+   "question_roman": "Kal tumhara sabse pehla kaam kya hoga?",
+   "voice_hindi": "एक मिनट रुको। आज खुद से किया वादा निभाना है। आज डे पंद्रह का चैलेंज है। सोने से पहले कल के तीन सबसे ज़रूरी काम कागज़ पर लिखो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। कल तुम्हारा सबसे पहला काम क्या होगा? कमेंट में बताओ। कल डे सोलह मिलेगा।"
+  },
+  {
+   "day": 16,
+   "title": "Bina Shikayat Din",
+   "task_roman": "Aaj kisi baat par shikayat ki jagah\nuska ek hal socho.",
+   "question_roman": "Tum sabse zyada shikayat kis baat par karte ho?",
+   "voice_hindi": "सोचो मत, बस शुरू करो। सही समय का इंतज़ार खत्म करो। आज डे सोलह का चैलेंज है। आज किसी बात पर शिकायत करने की जगह उसका एक हल सोचो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। तुम सबसे ज़्यादा शिकायत किस बात पर करते हो? कमेंट में बताओ। कल डे सत्रह मिलेगा।"
+  },
+  {
+   "day": 17,
+   "title": "Naya Seekho",
+   "task_roman": "Sirf 15 minute koi nayi skill\nya naya shabd seekho aur note karo.",
+   "question_roman": "Tum kaun si nayi cheez seekhna chahte ho?",
+   "voice_hindi": "आज बहाना नहीं चलेगा। काम छोटा है, लेकिन असर बड़ा होगा। आज डे सत्रह का चैलेंज है। सिर्फ़ पंद्रह मिनट कोई नई स्किल या नया शब्द सीखो और नोट करो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। तुम कौन सी नई चीज़ सीखना चाहते हो? कमेंट में बताओ। कल डे अठारह मिलेगा।"
+  },
+  {
+   "day": 18,
+   "title": "Khana Dhyaan Se",
+   "task_roman": "Ek waqt ka khana bina phone dekhe,\naaram se aur dhyaan se khao.",
+   "question_roman": "Khana khate waqt tum phone dekhte ho ya nahi?",
+   "voice_hindi": "याद रखो। धीरे चलना ठीक है, रुक जाना ठीक नहीं। आज डे अठारह का चैलेंज है। एक वक़्त का खाना बिना फोन देखे, आराम से और ध्यान से खाओ। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। खाना खाते वक़्त तुम फोन देखते हो या नहीं? कमेंट में बताओ। कल डे उन्नीस मिलेगा।"
+  },
+  {
+   "day": 19,
+   "title": "Purani Cheez Daan",
+   "task_roman": "Ghar ki ek saaf, kaam ki purani\ncheez kisi zarooratmand ko do.",
+   "question_roman": "Tumhare ghar me kaun si cheez bina kaam padi hai?",
+   "voice_hindi": "रुको। मोटिवेशन का इंतज़ार मत करो, शुरुआत छोटी रखो। आज डे उन्नीस का चैलेंज है। घर की एक साफ़ और काम की पुरानी चीज़ किसी ज़रूरतमंद को दो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। तुम्हारे घर में कौन सी चीज़ बिना काम पड़ी है? कमेंट में बताओ। कल डे बीस मिलेगा।"
+  },
+  {
+   "day": 20,
+   "title": "Dost Ko Message",
+   "task_roman": "Ek purane dost ko bina wajah\nmessage karke uska haal poochho.",
+   "question_roman": "Kaun sa dost tumhe bahut din se yaad aa raha hai?",
+   "voice_hindi": "सुनो। बड़ा बदलाव बड़े वादे से नहीं, छोटे काम से आता है। आज डे बीस का चैलेंज है। एक पुराने दोस्त को बिना वजह संदेश भेजकर उसका हाल पूछो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। कौन सा दोस्त तुम्हें बहुत दिन से याद आ रहा है? कमेंट में बताओ। कल डे इक्कीस मिलेगा।"
+  },
+  {
+   "day": 21,
+   "title": "Subah Ki Dhoop",
+   "task_roman": "Subah kuch der khuli hawa me chalo\naur din ki shuruaat shaanti se karo.",
+   "question_roman": "Tumhari subah ki sabse achhi aadat kya hai?",
+   "voice_hindi": "एक मिनट रुको। आज खुद से किया वादा निभाना है। आज डे इक्कीस का चैलेंज है। सुबह कुछ देर खुली हवा में चलो और दिन की शुरुआत शांति से करो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। तुम्हारी सुबह की सबसे अच्छी आदत क्या है? कमेंट में बताओ। कल डे बाईस मिलेगा।"
+  },
+  {
+   "day": 22,
+   "title": "Ek Ghanta Focus",
+   "task_roman": "Ek ghante me sirf ek kaam karo,\nbeech me dusra kaam mat pakdo.",
+   "question_roman": "Kaun sa kaam tumhara dhyaan sabse zyada bhatkata hai?",
+   "voice_hindi": "सोचो मत, बस शुरू करो। सही समय का इंतज़ार खत्म करो। आज डे बाईस का चैलेंज है। एक घंटे में सिर्फ़ एक काम करो, बीच में दूसरा काम मत पकड़ो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। कौन सा काम तुम्हारा ध्यान सबसे ज़्यादा भटकाता है? कमेंट में बताओ। कल डे तेईस मिलेगा।"
+  },
+  {
+   "day": 23,
+   "title": "Apni Galti Likho",
+   "task_roman": "Aaj ki ek galti diary me likho\naur usse seekhi baat bhi likho.",
+   "question_roman": "Haal me tumne apni kis galti se sabse zyada seekha?",
+   "voice_hindi": "आज बहाना नहीं चलेगा। काम छोटा है, लेकिन असर बड़ा होगा। आज डे तेईस का चैलेंज है। आज की एक गलती डायरी में लिखो और उससे सीखी बात भी लिखो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। हाल में तुमने अपनी किस गलती से सबसे ज़्यादा सीखा? कमेंट में बताओ। कल डे चौबीस मिलेगा।"
+  },
+  {
+   "day": 24,
+   "title": "Ghar Ka Kaam",
+   "task_roman": "Ghar ka ek chhota kaam bina kahe\nkhud aage badhkar kar do.",
+   "question_roman": "Ghar me tum sabse zyada kis kaam me haath batate ho?",
+   "voice_hindi": "याद रखो। धीरे चलना ठीक है, रुक जाना ठीक नहीं। आज डे चौबीस का चैलेंज है। घर का एक छोटा काम बिना कहे खुद आगे बढ़कर कर दो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। घर में तुम सबसे ज़्यादा किस काम में हाथ बँटाते हो? कमेंट में बताओ। कल डे पच्चीस मिलेगा।"
+  },
+  {
+   "day": 25,
+   "title": "Faltu Nashta Chhodo",
+   "task_roman": "Aaj ek baar faltu nashta chhodkar\nus samay walk ya paani chuno.",
+   "question_roman": "Tumhe din me sabse zyada bhookh kab lagti hai?",
+   "voice_hindi": "रुको। मोटिवेशन का इंतज़ार मत करो, शुरुआत छोटी रखो। आज डे पच्चीस का चैलेंज है। आज एक बार फ़ालतू नाश्ता छोड़कर उस समय वॉक या पानी चुनो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। तुम्हें दिन में सबसे ज़्यादा भूख कब लगती है? कमेंट में बताओ। कल डे छब्बीस मिलेगा।"
+  },
+  {
+   "day": 26,
+   "title": "English Ke Paanch Shabd",
+   "task_roman": "Aaj 5 naye English shabd seekho\naur unse ek-ek line banao.",
+   "question_roman": "Tum English seekhne me sabse zyada kahan atakte ho?",
+   "voice_hindi": "सुनो। बड़ा बदलाव बड़े वादे से नहीं, छोटे काम से आता है। आज डे छब्बीस का चैलेंज है। आज पाँच नए अंग्रेज़ी शब्द सीखो और उनसे एक-एक लाइन बनाओ। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। तुम अंग्रेज़ी सीखने में सबसे ज़्यादा कहाँ अटकते हो? कमेंट में बताओ। कल डे सत्ताईस मिलेगा।"
+  },
+  {
+   "day": 27,
+   "title": "Samay Par Pahunchna",
+   "task_roman": "Aaj har jagah 10 minute pehle\npahunchne ki koshish karo.",
+   "question_roman": "Tum sabse zyada der kis kaam me karte ho?",
+   "voice_hindi": "एक मिनट रुको। आज खुद से किया वादा निभाना है। आज डे सत्ताईस का चैलेंज है। आज हर जगह दस मिनट पहले पहुँचने की कोशिश करो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। तुम सबसे ज़्यादा देर किस काम में करते हो? कमेंट में बताओ। कल डे अट्ठाईस मिलेगा।"
+  },
+  {
+   "day": 28,
+   "title": "Phone Safai",
+   "task_roman": "Phone ki 20 faltu photo aur\nek bekaar app hata do.",
+   "question_roman": "Tumhare phone me sabse zyada jagah kis cheez ne li hai?",
+   "voice_hindi": "सोचो मत, बस शुरू करो। सही समय का इंतज़ार खत्म करो। आज डे अट्ठाईस का चैलेंज है। फोन की बीस फ़ालतू तस्वीरें और एक बेकार ऐप हटा दो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। तुम्हारे फोन में सबसे ज़्यादा जगह किस चीज़ ने ली है? कमेंट में बताओ। कल डे उनतीस मिलेगा।"
+  },
+  {
+   "day": 29,
+   "title": "Apne Liye Samay",
+   "task_roman": "20 minute bina phone ke apne\nshauk ya shaanti ke liye rakho.",
+   "question_roman": "Akele samay me tumhe sabse zyada kya karna pasand hai?",
+   "voice_hindi": "आज बहाना नहीं चलेगा। काम छोटा है, लेकिन असर बड़ा होगा। आज डे उनतीस का चैलेंज है। बीस मिनट बिना फोन के अपने शौक या शांति के लिए रखो। छोटा कदम लगेगा, लेकिन यही रोज़ की डिसिप्लिन बनाता है। अकेले समय में तुम्हें सबसे ज़्यादा क्या करना पसंद है? कमेंट में बताओ। कल डे तीस मिलेगा।"
+  },
+  {
+   "day": 30,
+   "title": "Aadat Jari Rakho",
+   "task_roman": "Pichhle 29 din ki sabse achhi aadat\nchuno aur use aage bhi jari rakho.",
+   "question_roman": "In tees din me tumhari sabse badi seekh kya rahi?",
+   "voice_hindi": "याद रखो। धीरे चलना ठीक है, रुक जाना ठीक नहीं। आज डे तीस का आख़िरी चैलेंज है। पिछले उनतीस दिन की सबसे अच्छी आदत चुनो और उसे आगे भी जारी रखो। यही असली डिसिप्लिन है। इन तीस दिन में तुम्हारी सबसे बड़ी सीख क्या रही? कमेंट में बताओ। तीस दिन पूरे हुए, अब ये आदत आगे भी जारी रखो।"
+  }
+ ],
+ "kahaniyan": [
+  {
+   "title": "Gullak Wali Seekh",
+   "slides": [
+    [
+     "EK KAHANI,\nEK SEEKH",
+     "Ek ladka roz kehta tha:\n\"Kal se shuru karunga.\""
+    ],
+    [
+     "EK DIN",
+     "Dada ne use ek khaali\ngullak di.\n\"Roz sirf 1 rupya daalo.\""
+    ],
+    [
+     "LADKA HANSA",
+     "\"Ek rupye se kya hoga?\"\n\nDada bole: \"Wahi, jo roz ke\nek chhote kadam se hota hai.\""
+    ],
+    [
+     "30 DIN BAAD",
+     "Gullak bhaari thi.\nLadka samajh gaya tha."
+    ],
+    [
+     "SEEKH",
+     "Bada badlav ek din me\nnahi aata.\nRoz ke chhote kadam se\naata hai."
+    ],
+    [
+     "AAJ KA SAWAL",
+     "Tumhara aaj ka\nek chhota kadam\nkya hoga?"
+    ]
+   ],
+   "voice_hindi": "एक लड़का रोज़ कहता था, कल से शुरू करूँगा। एक दिन उसके दादा ने उसे एक खाली गुल्लक दी और बोले, इसमें रोज़ सिर्फ़ एक रुपया डालो। लड़का हँसा, एक रुपये से क्या होगा? दादा बोले, वही होगा जो रोज़ के एक छोटे कदम से होता है। तीस दिन बाद गुल्लक भारी थी, और लड़का समझ गया था। बड़ा बदलाव एक दिन में नहीं आता, रोज़ के छोटे कदम से आता है। तुम्हारा आज का एक छोटा कदम क्या होगा?",
+   "caption_roman": "Bada badlav roz ke chhote kadam se aata hai. Tumhara aaj ka ek chhota kadam kya hoga?"
+  },
+  {
+   "title": "Beej Aur Sabr",
+   "slides": [
+    [
+     "EK KAHANI,\nEK SEEKH",
+     "Ek bacche ne aangan me\nek beej boya."
+    ],
+    [
+     "AGLE DIN",
+     "Wahan kuch nahi tha.\nBaccha udaas ho gaya."
+    ],
+    [
+     "MAA NE KAHA",
+     "\"Har achhi cheez ko\nsamay lagta hai.\nRoz paani do.\""
+    ],
+    [
+     "KUCH HAFTE BAAD",
+     "Chhoti si hari konpal\nnikli. Baccha khush ho gaya."
+    ],
+    [
+     "SEEKH",
+     "Sabr aur roz ki dekhbhal\nhi badhotri laati hai."
+    ],
+    [
+     "AAJ KA SAWAL",
+     "Tum kis kaam me sabr\nrakhkar mehnat kar rahe ho?"
+    ]
+   ],
+   "voice_hindi": "एक छोटे बच्चे ने आँगन में एक बीज बोया। अगले दिन वह दौड़कर आया, लेकिन वहाँ कुछ नहीं था। वह उदास होकर बोला, शायद बीज खराब है। उसकी माँ ने कहा, हर अच्छी चीज़ को समय लगता है, तुम बस रोज़ पानी दो। बच्चा रोज़ थोड़ा पानी देता और धूप का ध्यान रखता। कुछ हफ़्तों बाद छोटी सी हरी कोंपल निकली। बच्चा समझ गया, सब्र और रोज़ की देखभाल ही बढ़ोतरी लाती है। तुम किस काम में सब्र रखकर रोज़ मेहनत कर रहे हो?",
+   "caption_roman": "Sabr aur roz ki dekhbhal hi badhotri laati hai. Tum kis kaam me sabr rakh rahe ho?"
+  },
+  {
+   "title": "Nadi Aur Patthar",
+   "slides": [
+    [
+     "EK KAHANI,\nEK SEEKH",
+     "Ek chhoti nadi ke raaste me\nek bada patthar tha."
+    ],
+    [
+     "LOG BOLE",
+     "\"Itna halka paani\npatthar ka kya karega?\""
+    ],
+    [
+     "LEKIN NADI",
+     "Ruki nahi. Roz usi\npatthar se takraati rahi."
+    ],
+    [
+     "MAHINO BAAD",
+     "Patthar me gehra nishaan\nbana, raasta mil gaya."
+    ],
+    [
+     "SEEKH",
+     "Lagataar koshish hi\nsabse badi taakat hai."
+    ],
+    [
+     "AAJ KA SAWAL",
+     "Tumhare raaste ka sabse\nbada patthar kaun sa hai?"
+    ]
+   ],
+   "voice_hindi": "पहाड़ के नीचे एक छोटी नदी बहती थी। उसके रास्ते में एक बड़ा पत्थर था। लोग कहते थे, इतना हल्का पानी इस पत्थर का क्या करेगा। लेकिन नदी रुकी नहीं, वह रोज़ उसी पत्थर से टकराकर बहती रही। महीनों बाद पत्थर के बीच में एक गहरा निशान बन गया और पानी को रास्ता मिल गया। ताकत हमेशा शोर से नहीं आती, कई बार लगातार कोशिश ही सबसे बड़ी ताकत होती है। तुम्हारे रास्ते का सबसे बड़ा पत्थर कौन सा है?",
+   "caption_roman": "Lagataar koshish hi sabse badi taakat hai. Tumhare raaste ka sabse bada patthar kaun sa hai?"
+  },
+  {
+   "title": "Cheenti Ka Dana",
+   "slides": [
+    [
+     "EK KAHANI,\nEK SEEKH",
+     "Ek chhoti cheenti ko\ncheeni ka bada dana mila."
+    ],
+    [
+     "DANA BHAARI THA",
+     "Usse kai guna zyada.\nDusri cheentiyan hans padi."
+    ],
+    [
+     "LEKIN WOH",
+     "Thoda dhakelti, saans leti,\nphir aage badhti."
+    ],
+    [
+     "SHAAM TAK",
+     "Dana apne bil tak\nle aayi. Sab hairaan the."
+    ],
+    [
+     "SEEKH",
+     "Bada kaam chhote hisson\nme baanto, aage badho."
+    ],
+    [
+     "AAJ KA SAWAL",
+     "Tumhara sabse bada kaam\nkaun sa hai?"
+    ]
+   ],
+   "voice_hindi": "एक छोटी चींटी को रास्ते में चीनी का बड़ा दाना मिला। दाना उससे कई गुना भारी था। दूसरी चींटियाँ हँसकर आगे बढ़ गईं, लेकिन वह रुकी नहीं। वह थोड़ा धकेलती, फिर साँस लेती, फिर आगे बढ़ती। शाम तक वह दाना अपने बिल तक ले आई। सब हैरान थे। चींटी ने सिखाया कि काम बड़ा हो तो घबराओ मत, उसे छोटे हिस्सों में बाँटकर रोज़ आगे बढ़ो। तुम्हारा सबसे बड़ा काम कौन सा है जिसे तुम छोटे हिस्सों में बाँट सकते हो?",
+   "caption_roman": "Bada kaam chhote hisson me baanto aur aage badho. Tumhara sabse bada kaam kaun sa hai?"
+  },
+  {
+   "title": "Ek Diya",
+   "slides": [
+    [
+     "EK KAHANI,\nEK SEEKH",
+     "Gaon me bijli chali gayi.\nCharon or andhera tha."
+    ],
+    [
+     "EK BACCHI NE",
+     "Apne darwaze par\nek diya jalaya."
+    ],
+    [
+     "USE DEKHKAR",
+     "Padosi ne bhi jalaya.\nPoori gali roshan ho gayi."
+    ],
+    [
+     "DIYA CHHOTA THA",
+     "Lekin uski shuruaat\nbadi thi."
+    ],
+    [
+     "SEEKH",
+     "Badlav ek chhote\nkadam se shuru hota hai."
+    ],
+    [
+     "AAJ KA SAWAL",
+     "Tum aaj roshni failane ke\nliye kya kar sakte ho?"
+    ]
+   ],
+   "voice_hindi": "एक गाँव में बिजली चली गई और चारों ओर अँधेरा हो गया। लोग घबराकर घरों में बैठ गए। तभी एक छोटी बच्ची ने अपने दरवाज़े पर एक दिया जलाया। उसे देखकर पड़ोसी ने भी दिया जलाया, फिर पूरी गली में रोशनी फैल गई। बच्ची का दिया छोटा था, लेकिन उसकी शुरुआत बड़ी थी। कई बार बदलाव की शुरुआत किसी बड़े इंसान से नहीं, एक छोटे कदम से होती है। तुम अपने आसपास रोशनी फैलाने के लिए आज क्या कर सकते हो?",
+   "caption_roman": "Badlav ek chhote kadam se shuru hota hai. Tum aaj kya chhota kadam utha sakte ho?"
+  },
+  {
+   "title": "Pahadi Ki Seedhi",
+   "slides": [
+    [
+     "EK KAHANI,\nEK SEEKH",
+     "Ek ladka pahadi ke upar\njaana chahta tha."
+    ],
+    [
+     "WOH BOLA",
+     "\"Itni unchai main\nkaise chadhunga?\""
+    ],
+    [
+     "BUZURG NE KAHA",
+     "\"Poori pahadi mat dekho.\nSirf agli seedhi dekho.\""
+    ],
+    [
+     "EK-EK SEEDHI",
+     "Woh chadhta gaya.\nShaam se pehle upar tha."
+    ],
+    [
+     "SEEKH",
+     "Bada lakshya darata hai,\nchhota kadam aasan hai."
+    ],
+    [
+     "AAJ KA SAWAL",
+     "Tumhara agla chhota\nkadam kya hai?"
+    ]
+   ],
+   "voice_hindi": "एक लड़का पहाड़ी के ऊपर बने मंदिर तक जाना चाहता था। नीचे से देखकर वह बोला, इतनी ऊँचाई मैं कैसे चढ़ूँगा। एक बुज़ुर्ग ने कहा, पूरी पहाड़ी मत देखो, सिर्फ़ अगली सीढ़ी देखो। लड़का एक-एक सीढ़ी चढ़ता गया, बीच में रुका, पानी पिया, फिर आगे बढ़ा। शाम होने से पहले वह ऊपर पहुँच गया। बड़ा लक्ष्य डराता है, लेकिन अगला छोटा कदम हमेशा आसान होता है। तुम्हारा अगला छोटा कदम क्या है?",
+   "caption_roman": "Poori pahadi mat dekho, sirf agli seedhi dekho. Tumhara agla chhota kadam kya hai?"
+  },
+  {
+   "title": "Ghadiwala",
+   "slides": [
+    [
+     "EK KAHANI,\nEK SEEKH",
+     "Ek boodha ghadiwala roz\nsamay par dukaan kholta tha."
+    ],
+    [
+     "LADKE NE POOCHHA",
+     "\"Graahak der se aate hain,\naap jaldi kyun aate ho?\""
+    ],
+    [
+     "WOH MUSKARAYA",
+     "\"Samay ki kadar karne wala\nhi kaam pura karta hai.\""
+    ],
+    [
+     "ROZ KA KAAM",
+     "Safai, auzaar jagah par,\nphir kaam shuru."
+    ],
+    [
+     "SEEKH",
+     "Samay ka samman hi\npehli seedhi hai."
+    ],
+    [
+     "AAJ KA SAWAL",
+     "Tum apne samay ki\nkadar kaise karte ho?"
+    ]
+   ],
+   "voice_hindi": "एक बूढ़ा घड़ीसाज़ रोज़ सुबह अपनी दुकान समय पर खोलता था। एक दिन लड़के ने पूछा, ग्राहक तो देर से आते हैं, आप जल्दी क्यों आते हो। घड़ीसाज़ मुस्कराया और बोला, समय की कदर करने वाला ही समय पर काम पूरा करता है। वह रोज़ घड़ियों की सफ़ाई करता, औज़ार जगह पर रखता और काम शुरू कर देता। धीरे-धीरे उसकी दुकान पर भरोसा बढ़ गया। समय का सम्मान ही सफलता की पहली सीढ़ी है। तुम अपने समय की कदर कैसे करते हो?",
+   "caption_roman": "Samay ka samman hi safalta ki pehli seedhi hai. Tum apne samay ki kadar kaise karte ho?"
+  },
+  {
+   "title": "Tooti Naav",
+   "slides": [
+    [
+     "EK KAHANI,\nEK SEEKH",
+     "Ek machhuaare ki naav\ntoofaan me toot gayi."
+    ],
+    [
+     "KAI DIN",
+     "Woh kinare baitha raha.\n\"Ab kya hoga?\""
+    ],
+    [
+     "EK SUBAH",
+     "Usne tooti lakdiyan jodi,\nchhoti naav banani shuru ki."
+    ],
+    [
+     "KUCH HAFTE BAAD",
+     "Uski nayi naav\npaani me utri."
+    ],
+    [
+     "SEEKH",
+     "Phir se shuruaat karna\nhi asli himmat hai."
+    ],
+    [
+     "AAJ KA SAWAL",
+     "Tum kis kaam me phir se\nshuruaat karna chahte ho?"
+    ]
+   ],
+   "voice_hindi": "एक मछुआरे की नाव तूफ़ान में टूट गई। वह कई दिन किनारे बैठा रहा और सोचता रहा कि अब क्या होगा। फिर एक सुबह उसने टूटी लकड़ियाँ इकट्ठा कीं और छोटी सी नाव बनानी शुरू की। लोग बोले, इससे क्या होगा। लेकिन वह रोज़ थोड़ा काम करता रहा। कुछ हफ़्तों बाद उसकी नई नाव पानी में उतरी। हार के बाद बैठना आसान है, फिर से शुरुआत करना ही असली हिम्मत है। तुम किस काम में फिर से शुरुआत करना चाहते हो?",
+   "caption_roman": "Haar ke baad phir se shuruaat karna hi himmat hai. Tum kis kaam me phir shuruaat karoge?"
+  },
+  {
+   "title": "Boond Boond Ghada",
+   "slides": [
+    [
+     "EK KAHANI,\nEK SEEKH",
+     "Ek mahila roz bade ghade\nme paani daalti thi."
+    ],
+    [
+     "BETA BOLA",
+     "\"Itne thode paani se\nghada kab bharega?\""
+    ],
+    [
+     "MAA NE KAHA",
+     "\"Dekho aur seekho.\"\nWoh roz paani daalti rahi."
+    ],
+    [
+     "KUCH DIN BAAD",
+     "Ghada upar tak\nbhar gaya."
+    ],
+    [
+     "SEEKH",
+     "Boond-boond se hi\nghada bharta hai."
+    ],
+    [
+     "AAJ KA SAWAL",
+     "Tum roz kis cheez me\nthoda-thoda jod rahe ho?"
+    ]
+   ],
+   "voice_hindi": "एक महिला रोज़ कुएँ से पानी लाकर एक बड़े घड़े में डालती थी। उसका बेटा बोला, इतने थोड़े पानी से घड़ा कब भरेगा। महिला ने कहा, देखो और सीखो। वह रोज़ बिना नागा पानी डालती रही। कुछ दिनों बाद घड़ा ऊपर तक भर गया। बेटा हैरान रह गया। माँ बोली, बूँद-बूँद से ही घड़ा भरता है और रोज़ की छोटी बचत से ही बड़ा सहारा बनता है। तुम रोज़ किस चीज़ में थोड़ा-थोड़ा जोड़ रहे हो?",
+   "caption_roman": "Boond-boond se hi ghada bharta hai. Tum roz kis cheez me thoda-thoda jod rahe ho?"
+  },
+  {
+   "title": "Aaina Aur Dhool",
+   "slides": [
+    [
+     "EK KAHANI,\nEK SEEKH",
+     "Ek ladki roz kehti thi:\n\"Main kisi kaam ki nahi.\""
+    ],
+    [
+     "EK DIN",
+     "Dadi ne aaine par jami\ndhool saaf ki."
+    ],
+    [
+     "DADI BOLI",
+     "\"Hum kamzor nahi hote,\nman par dhool jam jaati hai.\""
+    ],
+    [
+     "ROZ YAAD KARO",
+     "Apne achhe kaam.\nDhool hatti jayegi."
+    ],
+    [
+     "SEEKH",
+     "Khud par bharosa\nsaaf soch se aata hai."
+    ],
+    [
+     "AAJ KA SAWAL",
+     "Apne baare me kaun si\nachhi baat bhool gaye ho?"
+    ]
+   ],
+   "voice_hindi": "एक लड़की रोज़ आईने में देखकर कहती थी, मैं किसी काम की नहीं हूँ। एक दिन उसकी दादी ने आईने पर जमी धूल साफ़ की और बोली, अब देखो। लड़की को अपना चेहरा साफ़ दिखा। दादी ने कहा, कई बार हम कमज़ोर नहीं होते, बस हमारे मन पर धूल जम जाती है। रोज़ अपने अच्छे काम याद करो, धूल हटती जाएगी। खुद पर भरोसा साफ़ सोच से आता है। तुम अपने बारे में कौन सी अच्छी बात भूल गए हो?",
+   "caption_roman": "Hum kamzor nahi hote, man par dhool jam jaati hai. Apni kaun si achhi baat bhool gaye ho?"
+  },
+  {
+   "title": "Kuan Ki Rassi",
+   "slides": [
+    [
+     "EK KAHANI,\nEK SEEKH",
+     "Ek kisaan ke kuan ki rassi\nbaar-baar toot jaati thi."
+    ],
+    [
+     "WOH HAR BAAR",
+     "Gaanth baandhkar\nkaam chala leta."
+    ],
+    [
+     "EK DIN",
+     "Rassi tooti, baalti\nkuan me gir gayi."
+    ],
+    [
+     "AGLE DIN",
+     "Usne nayi mazboot rassi\nlagayi, roz jaanch ki."
+    ],
+    [
+     "SEEKH",
+     "Chhoti samasya chhoti ho\ntabhi suljha lo."
+    ],
+    [
+     "AAJ KA SAWAL",
+     "Tum kaun si chhoti\nsamasya taal rahe ho?"
+    ]
+   ],
+   "voice_hindi": "एक किसान के कुएँ की रस्सी बार-बार टूट जाती थी। वह हर बार गाँठ बाँधकर काम चला लेता। एक दिन रस्सी बीच में टूट गई और बाल्टी कुएँ में गिर गई। किसान समझ गया कि छोटी समस्या को टालने से वह बड़ी बन जाती है। अगले दिन उसने नई मज़बूत रस्सी लगाई और रोज़ उसकी जाँच करने लगा। समस्या छोटी हो तभी सुलझा लो, वरना वही बाद में भारी पड़ती है। तुम कौन सी छोटी समस्या टाल रहे हो?",
+   "caption_roman": "Chhoti samasya ko taalna use bada bana deta hai. Tum kaun si samasya taal rahe ho?"
+  },
+  {
+   "title": "Kisaan Aur Beej",
+   "slides": [
+    [
+     "EK KAHANI,\nEK SEEKH",
+     "Ek kisaan ne socha:\nzyada beej, zyada fasal."
+    ],
+    [
+     "USNE KHET ME",
+     "Bahut saare beej\nek saath daal diye."
+    ],
+    [
+     "PAUDHE KAMZOR RAHE",
+     "Hawa aur dhoop\nnahi mili."
+    ],
+    [
+     "PADOSI KI FASAL",
+     "Sahi doori par beej the.\nFasal achhi hui."
+    ],
+    [
+     "SEEKH",
+     "Jaldbaazi nuksaan karti hai.\nSahi tareeka fal deta hai."
+    ],
+    [
+     "AAJ KA SAWAL",
+     "Tum kis kaam me\njaldbaazi kar rahe ho?"
+    ]
+   ],
+   "voice_hindi": "एक किसान ने सोचा, ज़्यादा बीज डालूँगा तो ज़्यादा फ़सल होगी। उसने खेत में बहुत सारे बीज एक साथ डाल दिए। पौधे पास-पास उगे, लेकिन हवा और धूप न मिलने से कमज़ोर रह गए। पड़ोसी किसान ने सही दूरी पर बीज डाले थे, उसकी फ़सल अच्छी हुई। पहला किसान समझ गया कि हर काम में जल्दबाज़ी और लालच नुकसान करता है। सही तरीका और सब्र ही अच्छा फल देता है। तुम किस काम में जल्दबाज़ी कर रहे हो?",
+   "caption_roman": "Jaldbaazi aur lalach nuksaan karta hai. Tum kis kaam me jaldbaazi kar rahe ho?"
+  }
+ ],
+ "rules": [
+  {
+   "title": "Success Ke 3 Rules",
+   "items_roman": [
+    "Mood ho ya na ho,\nkaam shuru karo.",
+    "Logo ko nahi, apni kal wali\nhaalat ko harao.",
+    "Dheere chalo,\nlekin ruko mat."
+   ],
+   "question_roman": "Inme se tumhare liye sabse mushkil rule kaun sa hai?",
+   "voice_hindi": "सफलता के तीन नियम, जो कोई नहीं बताता। पहला, मूड हो या ना हो, काम शुरू करो। दूसरा, लोगों को नहीं, अपनी कल वाली हालत को हराओ। तीसरा, धीरे चलो, लेकिन रुको मत। ये तीन नियम याद रखो, और रोज़ एक कदम आगे बढ़ो। इनमें से तुम्हारे लिए सबसे मुश्किल नियम कौन सा है?"
+  },
+  {
+   "title": "Subah Ke 3 Rules",
+   "items_roman": [
+    "Uthte hi phone mat dekho,\npehle paani piyo.",
+    "Bed theek karo,\ndin ki shuruaat saaf rakho.",
+    "Din ke 3 kaam\nsubah hi likh lo."
+   ],
+   "question_roman": "Tumhari subah ki sabse buri aadat kya hai?",
+   "voice_hindi": "सुबह अच्छी हो तो पूरा दिन संभल जाता है। ये हैं सुबह के तीन नियम। पहला, उठते ही फोन मत देखो, पहले पानी पियो। दूसरा, बिस्तर ठीक करो और दिन की शुरुआत साफ़ रखो। तीसरा, दिन के तीन काम सुबह ही लिख लो। ये नियम याद रखो और रोज़ एक कदम आगे बढ़ो। तुम्हारी सुबह की सबसे बुरी आदत क्या है?"
+  },
+  {
+   "title": "Padhai Ke 3 Rules",
+   "items_roman": [
+    "Roz thoda padho,\nlekin bina naaga padho.",
+    "Padhte waqt phone\ndusre kamre me rakho.",
+    "Jo padha, use apne\nshabdon me likho."
+   ],
+   "question_roman": "Padhai me tumhara dhyaan sabse zyada kab bhatakta hai?",
+   "voice_hindi": "पढ़ाई में नंबर रटने से नहीं, रोज़ की आदत से आते हैं। ये हैं पढ़ाई के तीन नियम। पहला, रोज़ थोड़ा पढ़ो, लेकिन बिना नागा पढ़ो। दूसरा, पढ़ते वक़्त फोन दूसरे कमरे में रखो। तीसरा, जो पढ़ा, उसे अपने शब्दों में लिखो। ये नियम याद रखो और रोज़ एक कदम आगे बढ़ो। पढ़ाई में तुम्हारा ध्यान सबसे ज़्यादा कब भटकता है?"
+  },
+  {
+   "title": "Phone Kam Karne Ke 3 Rules",
+   "items_roman": [
+    "Uthne ke pehle 30 minute\nphone mat chhuo.",
+    "App kholne se pehle\nsocho, kaam kya hai.",
+    "Raat ko sone se pehle\nphone door rakho."
+   ],
+   "question_roman": "Kaun sa app tumhara sabse zyada samay khata hai?",
+   "voice_hindi": "फोन तुम्हारा नौकर है, मालिक नहीं। ये हैं फोन कम करने के तीन नियम। पहला, उठने के पहले तीस मिनट फोन मत छुओ। दूसरा, ऐप खोलने से पहले सोचो कि काम क्या है। तीसरा, रात को सोने से पहले फोन दूर रखो। ये नियम याद रखो और रोज़ एक कदम आगे बढ़ो। कौन सा ऐप तुम्हारा सबसे ज़्यादा समय खाता है?"
+  },
+  {
+   "title": "Paisa Bachane Ke 3 Rules",
+   "items_roman": [
+    "Kharch se pehle socho,\nzaroorat hai ya shauk.",
+    "Roz ki chhoti bachat\nalag jagah rakho.",
+    "Dikhave ke liye\nkabhi kharch mat karo."
+   ],
+   "question_roman": "Tumhara sabse faltu kharcha kis par hota hai?",
+   "voice_hindi": "पैसा बचाना कमाई से नहीं, आदत से होता है। ये हैं पैसे बचाने के तीन नियम। पहला, खर्च से पहले सोचो कि ज़रूरत है या शौक। दूसरा, रोज़ की छोटी बचत अलग जगह रखो। तीसरा, दिखावे के लिए कभी खर्च मत करो। ये नियम याद रखो और रोज़ एक कदम आगे बढ़ो। तुम्हारा सबसे फ़ालतू खर्च किस पर होता है?"
+  },
+  {
+   "title": "Active Rehne Ke 3 Rules",
+   "items_roman": [
+    "Roz kuch der\ntez chal kar aao.",
+    "Seedhi chadho,\nlift kam lo.",
+    "Lambi baithak ke beech\nuthkar hillo-dullo."
+   ],
+   "question_roman": "Tum din bhar me kitni der chalte ho?",
+   "voice_hindi": "शरीर चलेगा तो मन भी चलेगा। ये हैं रोज़ सक्रिय रहने के तीन नियम। पहला, रोज़ कुछ देर तेज़ चलकर आओ। दूसरा, सीढ़ी चढ़ो और लिफ़्ट कम लो। तीसरा, लंबी बैठक के बीच उठकर हिलो-डुलो। ये नियम याद रखो और रोज़ एक कदम आगे बढ़ो। तुम दिन भर में कितनी देर चलते हो?"
+  },
+  {
+   "title": "Samay Ke 3 Rules",
+   "items_roman": [
+    "Jo kaam 2 minute ka hai,\nuse abhi kar do.",
+    "Kal ka plan\nraat ko bana lo.",
+    "Na kehna seekho,\nhar kaam tumhara nahi."
+   ],
+   "question_roman": "Tumhara samay sabse zyada kahan barbaad hota hai?",
+   "voice_hindi": "समय सबको बराबर मिलता है, फ़र्क इस्तेमाल से पड़ता है। ये हैं समय के तीन नियम। पहला, जो काम दो मिनट का है, उसे अभी कर दो। दूसरा, कल का प्लान रात को बना लो। तीसरा, ना कहना सीखो, हर काम तुम्हारा नहीं होता। ये नियम याद रखो और रोज़ एक कदम आगे बढ़ो। तुम्हारा समय सबसे ज़्यादा कहाँ बर्बाद होता है?"
+  },
+  {
+   "title": "Rishton Ke 3 Rules",
+   "items_roman": [
+    "Bina kaam ke bhi\nghar par call karo.",
+    "Suno pehle,\njawaab baad me do.",
+    "Shukriya aur maafi\nsamay par bolo."
+   ],
+   "question_roman": "Tumne aakhri baar kise dil se shukriya bola tha?",
+   "voice_hindi": "रिश्ते बड़े तोहफ़ों से नहीं, छोटे ध्यान से बनते हैं। ये हैं रिश्तों के तीन नियम। पहला, बिना काम के भी घर पर कॉल करो। दूसरा, पहले सुनो, जवाब बाद में दो। तीसरा, शुक्रिया और माफ़ी समय पर बोलो। ये नियम याद रखो और रोज़ एक कदम आगे बढ़ो। तुमने आख़िरी बार किसे दिल से शुक्रिया बोला था?"
+  },
+  {
+   "title": "Haar Ke Baad Ke 3 Rules",
+   "items_roman": [
+    "Galti likho,\nkhud ko kosna band karo.",
+    "Ek din ka aaram lo,\nphir dobara shuru karo.",
+    "Chhoti jeet se\nbharosa wapas lao."
+   ],
+   "question_roman": "Haar ke baad tum khud ko kaise sambhalte ho?",
+   "voice_hindi": "हार अंत नहीं होती, वह एक सबक होती है। ये हैं हार के बाद के तीन नियम। पहला, गलती लिखो और खुद को कोसना बंद करो। दूसरा, एक दिन का आराम लो, फिर दोबारा शुरू करो। तीसरा, छोटी जीत से भरोसा वापस लाओ। ये नियम याद रखो और रोज़ एक कदम आगे बढ़ो। हार के बाद तुम खुद को कैसे संभालते हो?"
+  },
+  {
+   "title": "Kaam Shuru Karne Ke 3 Rules",
+   "items_roman": [
+    "Poora kaam mat dekho,\npehla kadam dekho.",
+    "Sirf 5 minute ka\ntimer lagakar shuru karo.",
+    "Perfect ka wait mat karo,\nshuruaat karo."
+   ],
+   "question_roman": "Kaun sa kaam tum bahut din se taal rahe ho?",
+   "voice_hindi": "काम शुरू करना ही आधा काम है। ये हैं काम शुरू करने के तीन नियम। पहला, पूरा काम मत देखो, पहला कदम देखो। दूसरा, सिर्फ़ पाँच मिनट का टाइमर लगाकर शुरू करो। तीसरा, परफ़ेक्ट का इंतज़ार मत करो, शुरुआत करो। ये नियम याद रखो और रोज़ एक कदम आगे बढ़ो। कौन सा काम तुम बहुत दिन से टाल रहे हो?"
+  },
+  {
+   "title": "Shanti Ke 3 Rules",
+   "items_roman": [
+    "Jawaab dene se pehle\nek gehri saans lo.",
+    "Har baat par\nreact mat karo.",
+    "Roz kuch der\nbina phone ke baitho."
+   ],
+   "question_roman": "Tumhe sabse zyada gussa kis baat par aata hai?",
+   "voice_hindi": "शांति बाहर नहीं मिलती, वह रोज़ की आदत से आती है। ये हैं शांति के तीन नियम। पहला, जवाब देने से पहले एक गहरी साँस लो। दूसरा, हर बात पर तुरंत प्रतिक्रिया मत दो। तीसरा, रोज़ कुछ देर बिना फोन के बैठो। ये नियम याद रखो और रोज़ एक कदम आगे बढ़ो। तुम्हें सबसे ज़्यादा गुस्सा किस बात पर आता है?"
+  },
+  {
+   "title": "Bharose Ke 3 Rules",
+   "items_roman": [
+    "Khud se kiya chhota\nvaada roz nibhao.",
+    "Dusron se apni\ntulna band karo.",
+    "Apni chhoti jeet\nlikhkar rakho."
+   ],
+   "question_roman": "Tum khud par bharosa kab kho dete ho?",
+   "voice_hindi": "खुद पर भरोसा बातों से नहीं, निभाए वादों से बनता है। ये हैं भरोसे के तीन नियम। पहला, खुद से किया छोटा वादा रोज़ निभाओ। दूसरा, दूसरों से अपनी तुलना बंद करो। तीसरा, अपनी छोटी जीत लिखकर रखो। ये नियम याद रखो और रोज़ एक कदम आगे बढ़ो। तुम खुद पर भरोसा कब खो देते हो?"
+  }
+ ]
+}

@@ -589,6 +589,23 @@ def cmd_prepare(_args):
             with open(gh_out, "a", encoding="utf-8") as fh:
                 fh.write("format=skip\nimage_path=\n")
         return
+    # 7 AM / 7 PM IST slots are reels (Challenge / Kahani / Rules),
+    # replacing the photo quote so the day stays at 8 posts total.
+    # If reel rendering fails for any reason, fall back to a quote so
+    # the slot never goes empty.
+    try:
+        import reels
+        if reels.is_reel_slot():
+            pending = reels.prepare(state)
+            save_json(PENDING_FILE, pending)
+            print(json.dumps(pending, ensure_ascii=False))
+            gh_out = os.environ.get("GITHUB_OUTPUT")
+            if gh_out:
+                with open(gh_out, "a", encoding="utf-8") as fh:
+                    fh.write(f"format=reel\nimage_path={pending['image_path']}\n")
+            return
+    except Exception as e:  # noqa: BLE001
+        print(f"Reel prepare fail ({e}), is slot me photo quote jayega.")
     count = state["count"]
     style, text = pick_quote(count, set(state["used"]))
     fmt = "photo" if count % 2 == 0 else "text"
@@ -628,6 +645,15 @@ def cmd_publish(args):
         print("SKIP: THREADS_ACCESS_TOKEN secret abhi set nahi hai. "
               "Step 7-8 pure karke token GitHub Secrets me daalo, "
               "phir post khud shuru ho jayega.")
+        return
+    if pending["format"] == "reel":
+        import reels
+        reels.publish(pending, {
+            "api_post": api_post, "api_get": api_get,
+            "graph_post": graph_post, "graph_get": graph_get,
+            "load_token": load_token, "load_meta": load_meta})
+        save_json(PENDING_FILE, pending)
+        print(f"Published reel: {pending['text']}")
         return
     token = load_token()
     user_id = os.environ.get("THREADS_USER_ID")
@@ -679,6 +705,9 @@ def cmd_finalize(args):
     if pending["hash"] not in state["used"]:
         state["used"].append(pending["hash"])
     state["count"] = pending["count"] + 1
+    if pending["format"] == "reel":
+        import reels
+        reels.advance_state(state, pending)
     state["posts"].append({
         "hash": pending["hash"], "style": pending["style"],
         "format": pending["format"], "text": pending["text"],
@@ -686,6 +715,9 @@ def cmd_finalize(args):
         "fb_post_id": pending.get("fb_post_id"),
         "ig_post_id": pending.get("ig_post_id"),
         "posted_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        **({"reel_kind": pending["reel_kind"],
+            "reel_voice": pending["reel_voice"]}
+           if pending["format"] == "reel" else {}),
     })
     save_json(STATE_FILE, state)
     PENDING_FILE.unlink(missing_ok=True)
