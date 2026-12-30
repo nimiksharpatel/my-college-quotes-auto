@@ -68,6 +68,23 @@ def voice_segments(item, slide_count):
     return groups
 
 
+# Ordinal day names (pehla, dusra, teesra...) as pk wants them read
+DIN_ORDINAL = ["Pehla", "Dusra", "Teesra", "Chautha", "Paanchva",
+               "Chhatha", "Saatva", "Aathva", "Nauva", "Dasva",
+               "Gyarahva", "Barahva", "Terahva", "Chaudahva",
+               "Pandrahva", "Solahva", "Satrahva", "Atharahva",
+               "Unneesva", "Beesva", "Ikkeesva", "Baaeesva",
+               "Teeesva", "Chaubeesva", "Pachcheesva", "Chhabbeesva",
+               "Sattaaeesva", "Athaaeesva", "Unteesva", "Teesva"]
+DIN_OBLIQUE = ["Pehle", "Dusre", "Teesre", "Chauthe", "Paanchve",
+               "Chhathe", "Saatve", "Aathve", "Nauve", "Dasve",
+               "Gyarahve", "Barahve", "Terahve", "Chaudahve",
+               "Pandrahve", "Solahve", "Satrahve", "Atharahve",
+               "Unneesve", "Beesve", "Ikkeesve", "Baaeesve",
+               "Teeesve", "Chaubeesve", "Pachcheesve", "Chhabbeesve",
+               "Sattaaeesve", "Athaaeesve", "Unteesve", "Teesve"]
+
+
 def pick_reel(state):
     """Next reel from state counters. Returns (kind, item, slides, caption)."""
     bank = load_bank()
@@ -78,14 +95,15 @@ def pick_reel(state):
     if not evening:
         day = reels.get("challenge_day", 0)  # next day index (0-based)
         item = bank["challenges"][day % len(bank["challenges"])]
+        din = DIN_ORDINAL[item["day"] - 1].upper()
         slides = [
-            ("30 DIN DISCIPLINE\nCHALLENGE", f"Day {item['day']}", item["title"]),
+            ("30 DIN DISCIPLINE\nCHALLENGE", f"{din} DIN", item["title"]),
             ("AAJ KA CHALLENGE", "", item["task_roman"]),
-            (f"DAY {item['day']}", "", item["question_roman"] +
-             (f"\n\nDay {item['day'] + 1} challenge ke liye\n"
+            (f"{din} DIN", "", item["question_roman"] +
+             (f"\n\n{DIN_OBLIQUE[item['day']]} din ke liye\n"
               "taiyaar ho? Comment me YES likho"
               if item["day"] < 30 else
-              "\n\n30 din pure! Comment me batao,\nsabse bada badlav kya aaya?")),
+              "\n\nTeesva din pura! Comment me batao,\nsabse bada badlav kya aaya?")),
         ]
         caption = (f"30 Din Discipline Challenge — Day {item['day']}\n"
                    f"{item['task_roman']}\n{item['question_roman']}\n\n"
