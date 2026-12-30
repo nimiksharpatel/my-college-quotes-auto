@@ -15,6 +15,7 @@ TOKEN_ENCRYPTION_KEY secret), so posting stays automatic past 60 days.
 """
 import argparse
 import base64
+import datetime
 import hashlib
 import json
 import os
@@ -548,8 +549,46 @@ def cross_post(pending):
 
 
 # --------------------------------------------------------------- commands
+MIN_GAP_MINUTES = 100
+
+
+def too_recent(state):
+    """Minutes since the last post, or None. Backup-trigger guard:
+    GitHub cron can run hours late or drop a slot, so a backup run
+    40 minutes after each slot recovers a missed post, while this
+    guard stops a late primary run and its backup both publishing
+    (no double post, never under the 2-hour spacing)."""
+    posts = state.get("posts") or []
+    if not posts:
+        return None
+    last = posts[-1].get("posted_at_utc")
+    if not last:
+        return None
+    try:
+        when = datetime.datetime.strptime(
+            last, "%Y-%m-%dT%H:%M:%SZ").replace(
+            tzinfo=datetime.timezone.utc)
+    except ValueError:
+        return None
+    return (datetime.datetime.now(datetime.timezone.utc)
+            - when).total_seconds() / 60
+
+
 def cmd_prepare(_args):
     state = load_state()
+    gap = too_recent(state)
+    if (gap is not None and gap < MIN_GAP_MINUTES
+            and os.environ.get("FORCE_POST") != "true"):
+        SKIP_FILE.parent.mkdir(parents=True, exist_ok=True)
+        SKIP_FILE.write_text("too recent\n", encoding="utf-8")
+        print(f"SKIP: pichli post ko sirf {gap:.0f} minute hue hain "
+              f"(< {MIN_GAP_MINUTES}), double post rokne ke liye "
+              "ye run chhod diya.")
+        gh_out = os.environ.get("GITHUB_OUTPUT")
+        if gh_out:
+            with open(gh_out, "a", encoding="utf-8") as fh:
+                fh.write("format=skip\nimage_path=\n")
+        return
     count = state["count"]
     style, text = pick_quote(count, set(state["used"]))
     fmt = "photo" if count % 2 == 0 else "text"
@@ -572,6 +611,9 @@ def cmd_prepare(_args):
 
 
 def cmd_publish(args):
+    if SKIP_FILE.exists():
+        print("SKIP: prepare ne run chhod diya tha, publish nahi hoga.")
+        return
     pending = json.loads(PENDING_FILE.read_text(encoding="utf-8"))
     if args.dry_run:
         print("DRY RUN, would publish:", json.dumps(pending, ensure_ascii=False))
