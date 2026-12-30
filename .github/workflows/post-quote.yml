@@ -7,10 +7,19 @@ on:
     # for the account than hourly posting.
     # GitHub cron is UTC and may start a few minutes late under load.
     - cron: "30 1-15/2 * * *"
+    # Backup trigger 40 minutes after each slot (7:40 AM - 9:40 PM IST):
+    # GitHub sometimes runs a scheduled job hours late or drops it.
+    # The script skips cleanly when the last post was under 100 minutes
+    # ago, so a late primary run and its backup cannot both publish.
+    - cron: "10 2-16/2 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
         description: "Dry run (prepare only, do not post)"
+        type: boolean
+        default: false
+      force:
+        description: "Force post even if the last post was under 100 minutes ago"
         type: boolean
         default: false
 
@@ -39,11 +48,14 @@ jobs:
 
       - name: Prepare next unique quote
         id: prepare
+        env:
+          FORCE_POST: ${{ inputs.force }}
         run: python scripts/post_quote.py prepare
 
       # Threads API needs a public image_url, so the card is committed
       # first and served from raw.githubusercontent.com (public repo).
       - name: Commit photo card
+        if: steps.prepare.outputs.format != 'skip'
         run: |
           git config user.name "threads-quotes-bot"
           git config user.email "actions@github.com"
@@ -53,6 +65,7 @@ jobs:
           sleep 10
 
       - name: Publish to Threads
+        if: steps.prepare.outputs.format != 'skip'
         env:
           THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
           THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
