@@ -517,7 +517,12 @@
       "voice_hindi": "एक बच्चे ने आँगन में एक बीज बोया। अगले दिन वहाँ कुछ नहीं था, बच्चा उदास हो गया। माँ ने कहा, हर अच्छी चीज़ को समय लगता है, रोज़ पानी दो। रुको। बीज दिखाई न दे, तो क्या तुम पानी देना बंद कर दोगे? कुछ हफ़्ते बाद छोटी सी हरी कोंपल निकली और बच्चा खुश हो गया। सब्र और रोज़ की देखभाल ही बढ़ोतरी लाती है। क्या तुम भी नतीजा न दिखने पर जल्दी हार मान लेते हो? तुम किस काम में सब्र रखकर मेहनत कर रहे हो?",
       "caption_roman": "Sabr aur roz ki dekhbhal hi badhotri laati hai. Tum kis kaam me sabr rakh rahe ho?",
       "punch_roman": "Beej boya, agle din kuch nahi mila!",
-      "punch_hindi": "बीज बोया, अगले दिन कुछ नहीं मिला!"
+      "punch_hindi": "बीज बोया, अगले दिन कुछ नहीं मिला!",
+      "scene_images": [
+        "scenes/kahani-02-1.jpg",
+        "scenes/kahani-02-2.jpg",
+        "scenes/kahani-02-3.jpg"
+      ]
     },
     {
       "title": "Nadi Aur Patthar",
@@ -563,7 +568,12 @@
       "voice_hindi": "एक छोटी नदी के रास्ते में एक बड़ा पत्थर था। लोग बोले, इतना हल्का पानी पत्थर का क्या करेगा? लेकिन नदी रुकी नहीं, रोज़ उसी पत्थर से टकराती रही। रुको। रास्ते में बड़ा पत्थर हो, तो तुम रुकोगे या रास्ता बनाओगे? महीनों बाद पत्थर में गहरा निशान बना और रास्ता मिल गया। लगातार कोशिश ही सबसे बड़ी ताकत है। क्या तुम्हारी कोशिश भी मुश्किल देखकर रुक जाती है? तुम्हारे रास्ते का सबसे बड़ा पत्थर कौन सा है?",
       "caption_roman": "Lagataar koshish hi sabse badi taakat hai. Tumhare raaste ka sabse bada patthar kaun sa hai?",
       "punch_roman": "Halka paani, bada patthar, kaun jeetega?",
-      "punch_hindi": "हल्का पानी, बड़ा पत्थर, कौन जीतेगा?"
+      "punch_hindi": "हल्का पानी, बड़ा पत्थर, कौन जीतेगा?",
+      "scene_images": [
+        "scenes/kahani-03-1.jpg",
+        "scenes/kahani-03-2.jpg",
+        "scenes/kahani-03-3.jpg"
+      ]
     },
     {
       "title": "Cheenti Ka Dana",
@@ -609,7 +619,12 @@
       "voice_hindi": "एक छोटी चींटी को चीनी का बड़ा दाना मिला। दाना उससे कई गुना भारी था, दूसरी चींटियाँ हँस पड़ीं। लेकिन वह थोड़ा धकेलती, साँस लेती, फिर आगे बढ़ती। रुको। काम तुमसे कई गुना बड़ा हो, तो पहला कदम क्या होगा? शाम तक वह दाना अपने बिल तक ले आई, सब हैरान थे। बड़ा काम छोटे हिस्सों में बाँटो और आगे बढ़ो। क्या तुम भी बड़े काम को देखकर शुरुआत टाल देते हो? तुम्हारा सबसे बड़ा काम कौन सा है?",
       "caption_roman": "Bada kaam chhote hisson me baanto aur aage badho. Tumhara sabse bada kaam kaun sa hai?",
       "punch_roman": "Chhoti cheenti, bada dana, hoga kya?",
-      "punch_hindi": "छोटी चींटी, बड़ा दाना, होगा क्या?"
+      "punch_hindi": "छोटी चींटी, बड़ा दाना, होगा क्या?",
+      "scene_images": [
+        "scenes/kahani-04-1.jpg",
+        "scenes/kahani-04-2.jpg",
+        "scenes/kahani-04-3.jpg"
+      ]
     },
     {
       "title": "Ek Diya",
@@ -655,7 +670,12 @@
       "voice_hindi": "गाँव में बिजली चली गई और चारों ओर अँधेरा था। एक बच्ची ने अपने दरवाज़े पर एक दिया जलाया। उसे देखकर पड़ोसी ने भी जलाया और पूरी गली रोशन हो गई। रुको। पूरा अँधेरा हो, तो क्या एक छोटा दिया जलाना काफ़ी होगा? दिया छोटा था, लेकिन उसकी शुरुआत बड़ी थी। बदलाव एक छोटे कदम से शुरू होता है। क्या तुम भी बदलाव के लिए किसी और के शुरू करने का इंतज़ार करते हो? तुम आज रोशनी फैलाने के लिए क्या कर सकते हो?",
       "caption_roman": "Badlav ek chhote kadam se shuru hota hai. Tum aaj kya chhota kadam utha sakte ho?",
       "punch_roman": "Poori gali andheri, ek bacchi ne kya kiya?",
-      "punch_hindi": "पूरी गली अँधेरी, एक बच्ची ने क्या किया?"
+      "punch_hindi": "पूरी गली अँधेरी, एक बच्ची ने क्या किया?",
+      "scene_images": [
+        "scenes/kahani-05-1.jpg",
+        "scenes/kahani-05-2.jpg",
+        "scenes/kahani-05-3.jpg"
+      ]
     },
     {
       "title": "Pahadi Ki Seedhi",
@@ -701,7 +721,12 @@
       "voice_hindi": "एक लड़का पहाड़ी के ऊपर जाना चाहता था। वह बोला, इतनी ऊँचाई मैं कैसे चढ़ूँगा? बुज़ुर्ग ने कहा, पूरी पहाड़ी मत देखो, सिर्फ़ अगली सीढ़ी देखो। रुको। पहाड़ी बहुत ऊँची लगे, तो तुम पहले कहाँ देखोगे? वह एक-एक सीढ़ी चढ़ता गया और शाम से पहले ऊपर था। बड़ा लक्ष्य डराता है, छोटा कदम आसान होता है। क्या तुम भी पूरे लक्ष्य को देखकर घबरा जाते हो? तुम्हारा अगला छोटा कदम क्या है?",
       "caption_roman": "Poori pahadi mat dekho, sirf agli seedhi dekho. Tumhara agla chhota kadam kya hai?",
       "punch_roman": "Pahadi unchi thi, buzurg ne kya kaha?",
-      "punch_hindi": "पहाड़ी ऊँची थी, बुज़ुर्ग ने क्या कहा?"
+      "punch_hindi": "पहाड़ी ऊँची थी, बुज़ुर्ग ने क्या कहा?",
+      "scene_images": [
+        "scenes/kahani-06-1.jpg",
+        "scenes/kahani-06-2.jpg",
+        "scenes/kahani-06-3.jpg"
+      ]
     },
     {
       "title": "Ghadiwala",
@@ -747,7 +772,12 @@
       "voice_hindi": "एक बूढ़ा घड़ीसाज़ रोज़ समय पर दुकान खोलता था। लड़के ने पूछा, ग्राहक देर से आते हैं, आप जल्दी क्यों आते हो? वह मुस्कराया और बोला, समय की कदर करने वाला ही काम पूरा करता है। रुको। ग्राहक देर से आएँ, तो क्या तुम भी देर से काम शुरू करोगे? रोज़ का काम था सफ़ाई, औज़ार जगह पर, फिर काम शुरू। समय का सम्मान ही पहली सीढ़ी है। क्या तुम्हारा समय भी दूसरों के हिसाब से चलता है? तुम अपने समय की कदर कैसे करते हो?",
       "caption_roman": "Samay ka samman hi safalta ki pehli seedhi hai. Tum apne samay ki kadar kaise karte ho?",
       "punch_roman": "Graahak der se, ghadiwala jaldi kyun?",
-      "punch_hindi": "ग्राहक देर से, घड़ीवाला जल्दी क्यों?"
+      "punch_hindi": "ग्राहक देर से, घड़ीवाला जल्दी क्यों?",
+      "scene_images": [
+        "scenes/kahani-07-1.jpg",
+        "scenes/kahani-07-2.jpg",
+        "scenes/kahani-07-3.jpg"
+      ]
     },
     {
       "title": "Tooti Naav",
@@ -793,7 +823,12 @@
       "voice_hindi": "एक मछुआरे की नाव तूफ़ान में टूट गई। कई दिन वह किनारे बैठा रहा और सोचता रहा, अब क्या होगा? एक सुबह उसने टूटी लकड़ियाँ जोड़ीं और छोटी नाव बनानी शुरू की। रुको। नाव टूट जाए, तो तुम किनारे बैठोगे या फिर शुरुआत करोगे? कुछ हफ़्ते बाद उसकी नई नाव पानी में उतरी। फिर से शुरुआत करना ही असली हिम्मत है। क्या तुम भी टूटी हुई योजना को फिर से बनाने से डरते हो? तुम किस काम में फिर से शुरुआत करना चाहते हो?",
       "caption_roman": "Haar ke baad phir se shuruaat karna hi himmat hai. Tum kis kaam me phir shuruaat karoge?",
       "punch_roman": "Naav toot gayi, machhuaara phir khada hua?",
-      "punch_hindi": "नाव टूट गई, मछुआरा फिर खड़ा हुआ?"
+      "punch_hindi": "नाव टूट गई, मछुआरा फिर खड़ा हुआ?",
+      "scene_images": [
+        "scenes/kahani-08-1.jpg",
+        "scenes/kahani-08-2.jpg",
+        "scenes/kahani-08-3.jpg"
+      ]
     },
     {
       "title": "Boond Boond Ghada",
@@ -839,7 +874,12 @@
       "voice_hindi": "एक महिला रोज़ बड़े घड़े में पानी डालती थी। बेटा बोला, इतने थोड़े पानी से घड़ा कब भरेगा? माँ ने कहा, देखो और सीखो, और वह रोज़ पानी डालती रही। रुको। घड़ा धीरे भरे, तो क्या तुम रोज़ की बूँद बंद कर दोगे? कुछ दिन बाद घड़ा ऊपर तक भर गया। बूँद-बूँद से ही घड़ा भरता है। क्या तुम भी धीमी प्रगति देखकर कोशिश छोड़ देते हो? तुम रोज़ किस चीज़ में थोड़ा-थोड़ा जोड़ रहे हो?",
       "caption_roman": "Boond-boond se hi ghada bharta hai. Tum roz kis cheez me thoda-thoda jod rahe ho?",
       "punch_roman": "Thoda paani roz, ghada kab bharega?",
-      "punch_hindi": "थोड़ा पानी रोज़, घड़ा कब भरेगा?"
+      "punch_hindi": "थोड़ा पानी रोज़, घड़ा कब भरेगा?",
+      "scene_images": [
+        "scenes/kahani-09-1.jpg",
+        "scenes/kahani-09-2.jpg",
+        "scenes/kahani-09-3.jpg"
+      ]
     },
     {
       "title": "Aaina Aur Dhool",
@@ -885,7 +925,12 @@
       "voice_hindi": "एक लड़की रोज़ कहती थी, मैं किसी काम की नहीं। एक दिन दादी ने आईने पर जमी धूल साफ़ की। दादी बोलीं, हम कमज़ोर नहीं होते, मन पर धूल जम जाती है। रुको। मन पर धूल जम जाए, तो तुम खुद को कैसे याद दिलाओगे? रोज़ अपने अच्छे काम याद करो, धूल हटती जाएगी। खुद पर भरोसा साफ़ सोच से आता है। क्या तुम भी अपनी अच्छाइयाँ भूलकर खुद को कम समझते हो? अपने बारे में कौन सी अच्छी बात तुम भूल गए हो?",
       "caption_roman": "Hum kamzor nahi hote, man par dhool jam jaati hai. Apni kaun si achhi baat bhool gaye ho?",
       "punch_roman": "Aaina saaf hua, ladki badal gayi?",
-      "punch_hindi": "आईना साफ़ हुआ, लड़की बदल गई?"
+      "punch_hindi": "आईना साफ़ हुआ, लड़की बदल गई?",
+      "scene_images": [
+        "scenes/kahani-10-1.jpg",
+        "scenes/kahani-10-2.jpg",
+        "scenes/kahani-10-3.jpg"
+      ]
     },
     {
       "title": "Kuan Ki Rassi",
@@ -931,7 +976,12 @@
       "voice_hindi": "एक किसान के कुएँ की रस्सी बार-बार टूट जाती थी। वह हर बार गाँठ बाँधकर काम चला लेता। एक दिन रस्सी टूटी और बाल्टी कुएँ में गिर गई। रुको। रस्सी बार-बार टूटे, तो तुम गाँठ बाँधोगे या उसे बदल दोगे? अगले दिन उसने नई मज़बूत रस्सी लगाई और रोज़ जाँच की। छोटी समस्या छोटी हो तभी सुलझा लो। क्या तुम भी छोटी समस्या को बड़ा बनने तक टालते हो? तुम कौन सी छोटी समस्या टाल रहे हो?",
       "caption_roman": "Chhoti samasya ko taalna use bada bana deta hai. Tum kaun si samasya taal rahe ho?",
       "punch_roman": "Gaanth baandh-baandh kar rassi kab tooti?",
-      "punch_hindi": "गाँठ बाँध-बाँध कर रस्सी कब टूटी?"
+      "punch_hindi": "गाँठ बाँध-बाँध कर रस्सी कब टूटी?",
+      "scene_images": [
+        "scenes/kahani-11-1.jpg",
+        "scenes/kahani-11-2.jpg",
+        "scenes/kahani-11-3.jpg"
+      ]
     },
     {
       "title": "Kisaan Aur Beej",
@@ -977,7 +1027,12 @@
       "voice_hindi": "एक किसान ने सोचा, ज़्यादा बीज मतलब ज़्यादा फ़सल। उसने खेत में बहुत सारे बीज एक साथ डाल दिए। पौधे कमज़ोर रहे, उन्हें हवा और धूप नहीं मिली। रुको। ज़्यादा बीज डालने से क्या फ़सल हमेशा ज़्यादा होगी? पड़ोसी की फ़सल अच्छी हुई, क्योंकि बीज सही दूरी पर थे। जल्दबाज़ी नुकसान करती है, सही तरीका फल देता है। क्या तुम भी जल्दबाज़ी में सही तरीका भूल जाते हो? तुम किस काम में जल्दबाज़ी कर रहे हो?",
       "caption_roman": "Jaldbaazi aur lalach nuksaan karta hai. Tum kis kaam me jaldbaazi kar rahe ho?",
       "punch_roman": "Zyada beej daale, fasal kam kyun hui?",
-      "punch_hindi": "ज़्यादा बीज डाले, फ़सल कम क्यों हुई?"
+      "punch_hindi": "ज़्यादा बीज डाले, फ़सल कम क्यों हुई?",
+      "scene_images": [
+        "scenes/kahani-12-1.jpg",
+        "scenes/kahani-12-2.jpg",
+        "scenes/kahani-12-3.jpg"
+      ]
     }
   ],
   "rules": [
