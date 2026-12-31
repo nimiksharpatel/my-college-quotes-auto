@@ -1,18 +1,12 @@
 name: Motivational quote + reels (every 2 hours)
 
 on:
-  schedule:
-    # Every 2 hours, 7 AM - 9 PM IST (7,9,11,1,3,5,7,9 = 8 posts/day).
-    # 7 AM and 7 PM slots post a reel instead of a photo quote.
-    # IST = UTC+5:30, so 01:30-15:30 UTC every 2 hours. Wider gap = safer
-    # for the account than hourly posting.
-    # GitHub cron is UTC and may start a few minutes late under load.
-    - cron: "30 1-15/2 * * *"
-    # Backup trigger 40 minutes after each slot (7:40 AM - 9:40 PM IST):
-    # GitHub sometimes runs a scheduled job hours late or drops it.
-    # The script skips cleanly when the last post was under 100 minutes
-    # ago, so a late primary run and its backup cannot both publish.
-    - cron: "10 2-16/2 * * *"
+  # No GitHub schedule: it ran hours late or dropped slots, and a late
+  # GitHub run colliding with the external trigger caused a failed
+  # duplicate run (31 Dec 2026). cron-job.org now dispatches this
+  # workflow at each slot and 40 minutes after (Asia/Kolkata), and
+  # the script guard skips a run when the last post was under
+  # 100 minutes ago.
   workflow_dispatch:
     inputs:
       dry_run:
