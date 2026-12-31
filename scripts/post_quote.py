@@ -671,20 +671,48 @@ def cmd_publish(args):
             f"{pending['image_path']}")
     else:
         params["media_type"] = "TEXT"
-    container = api_post(f"/{user_id}/threads", params)
-    creation_id = container["id"]
-    if pending["format"] == "photo":
-        for _ in range(12):  # wait for media processing
-            time.sleep(5)
-            status = api_get(f"/{creation_id}",
-                             {"fields": "status,error_message",
-                              "access_token": token})
-            if status.get("status") == "FINISHED":
+    # Threads sometimes needs longer to process the photo, and
+    # publishing before the container is ready fails with
+    # "Media Not Found" (4279009). Wait properly for FINISHED,
+    # retry the publish, and recreate the container once if needed.
+    published = None
+    for attempt in range(2):
+        container = api_post(f"/{user_id}/threads", params)
+        creation_id = container["id"]
+        if pending["format"] == "photo":
+            finished = False
+            for _ in range(36):  # up to 3 minutes
+                time.sleep(5)
+                status = api_get(f"/{creation_id}",
+                                 {"fields": "status,error_message",
+                                  "access_token": token})
+                if status.get("status") == "FINISHED":
+                    finished = True
+                    break
+                if status.get("status") == "ERROR":
+                    print(f"Container error: {status}")
+                    break
+            if not finished:
+                print("Container ready nahi hua, dobara banata hu.")
+                continue
+        for retry in range(6):
+            try:
+                published = api_post(
+                    f"/{user_id}/threads_publish",
+                    {"access_token": token, "creation_id": creation_id})
                 break
-            if status.get("status") == "ERROR":
-                raise RuntimeError(f"Container error: {status}")
-    published = api_post(f"/{user_id}/threads_publish",
-                         {"access_token": token, "creation_id": creation_id})
+            except RuntimeError as e:
+                if "4279009" in str(e) or "Media Not Found" in str(e):
+                    print(f"Media abhi ready nahi, 15s ruk kar "
+                          f"retry {retry + 1}/6")
+                    time.sleep(15)
+                    continue
+                raise
+        if published:
+            break
+    if not published:
+        raise RuntimeError("Threads publish: media container ready "
+                           "nahi hua, post nahi gayi.")
     pending["post_id"] = published["id"]
     cross_post(pending)
     save_json(PENDING_FILE, pending)
