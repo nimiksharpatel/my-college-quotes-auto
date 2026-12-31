@@ -1,5 +1,5 @@
 {
-  "count": 14,
+  "count": 15,
   "posts": [
     {
       "hash": "0512284789831662",
@@ -142,6 +142,18 @@
       "fb_post_id": "1599543149905486_122100811155604624",
       "ig_post_id": "17995366992084643",
       "posted_at_utc": "2026-12-31T12:11:23Z"
+    },
+    {
+      "hash": "8a653d6590c3629a",
+      "style": "reel",
+      "format": "reel",
+      "text": "Success Ke 3 Rules",
+      "post_id": "18121178825154713",
+      "fb_post_id": "1021190043988833",
+      "ig_post_id": "17930678700445419",
+      "posted_at_utc": "2026-12-31T14:13:21Z",
+      "reel_kind": "rules",
+      "reel_voice": "male"
     }
   ],
   "used": [
@@ -158,12 +170,14 @@
     "16344a28e720208d",
     "9cdc45460a068707",
     "6be703b7cb3648b0",
-    "e2fb3bba9b38569c"
+    "e2fb3bba9b38569c",
+    "8a653d6590c3629a"
   ],
   "reels": {
-    "total": 2,
+    "total": 3,
     "challenge_day": 1,
-    "evening": 1,
-    "kahani": 1
+    "evening": 2,
+    "kahani": 1,
+    "rules": 1
   }
 }
